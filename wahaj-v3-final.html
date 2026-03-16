@@ -1,0 +1,3229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وهاج هزازي | مهندس شبكات وأمن تقني – Wahaj Hazzazi</title>
+<!-- ===== SEO ===== -->
+<meta name="description" content="وهاج هزازي — مهندس شبكات وأمن تقني متخصص في كاميرات المراقبة CCTV، الشبكات، الفايروول، Access Control، PBX، Cabling والخوادم. خدمات احترافية في المملكة العربية السعودية.">
+<meta name="keywords" content="وهاج هزازي, مهندس شبكات, CCTV, كاميرات مراقبة, فايروول, شبكات, Cisco, Juniper, PBX, كابلات, Access Control, UniFi, Saudi Arabia, network engineer">
+<meta name="author" content="Wahaj Hazzazi">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#00c8ff">
+<!-- Open Graph -->
+<meta property="og:title" content="وهاج هزازي | مهندس شبكات وأمن تقني">
+<meta property="og:description" content="خبرة +10 سنوات في CCTV والشبكات والفايروول وأنظمة الأمن في المملكة العربية السعودية">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<!-- PWA Manifest inline -->
+<link rel="manifest" href="data:application/json,{%22name%22:%22Wahaj Hazzazi%22,%22short_name%22:%22WH%22,%22theme_color%22:%22%2300c8ff%22,%22background_color%22:%22%23060b12%22,%22display%22:%22standalone%22,%22start_url%22:%22/%22}">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23060b12'/><text y='.9em' font-size='90'>⚙️</text></svg>">
+<!-- Google Analytics GA4 — replace G-XXXXXXXXXX with your ID -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== THEME VARIABLES ===== */
+[data-theme="dark"] {
+  --bg:        #060b12;
+  --bg2:       #09111c;
+  --panel:     #0c1a2b;
+  --panel2:    #0f2038;
+  --border:    #132c46;
+  --border2:   #1a3d5c;
+  --text:      #b8d4e8;
+  --text-dim:  #3d6b8a;
+  --text-head: #ffffff;
+  --accent:    #00c8ff;
+  --accent2:   #ff5e1a;
+  --accent3:   #00ff88;
+  --shadow:    rgba(0,200,255,0.15);
+  --glow:      0 0 24px rgba(0,200,255,0.35);
+  --overlay:   rgba(6,11,18,0.92);
+}
+[data-theme="light"] {
+  --bg:        #f0f4f8;
+  --bg2:       #e4ecf4;
+  --panel:     #ffffff;
+  --panel2:    #dce8f5;
+  --border:    #bcd4e8;
+  --border2:   #9bbdd8;
+  --text:      #1a3a55;
+  --text-dim:  #5a84a0;
+  --text-head: #051525;
+  --accent:    #0077bb;
+  --accent2:   #e04a00;
+  --accent3:   #00884a;
+  --shadow:    rgba(0,119,187,0.12);
+  --glow:      0 0 20px rgba(0,119,187,0.25);
+  --overlay:   rgba(240,244,248,0.95);
+}
+
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Cairo',sans-serif;
+  overflow-x:hidden;
+  transition:background .4s,color .4s;
+}
+:root{--mono:'JetBrains Mono',monospace;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;}
+::selection{background:var(--accent);color:#000;}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
+
+/* ===== GRID BG ===== */
+.grid-bg{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;
+  opacity:.25;
+}
+[data-theme="light"] .grid-bg{opacity:.15}
+
+/* ===== PROGRESS ===== */
+#progress{
+  position:fixed;top:0;left:0;height:3px;width:0;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  z-index:9999;box-shadow:var(--glow);
+  transition:width .1s linear;
+}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:0 40px;
+  height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--overlay);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:background .4s,border-color .4s;
+}
+.nav-logo{
+  font-family:var(--mono);font-size:15px;font-weight:700;
+  color:var(--accent);letter-spacing:3px;white-space:nowrap;
+}
+.nav-logo em{color:var(--accent2);font-style:normal}
+.nav-center{
+  display:flex;gap:4px;
+  position:absolute;left:50%;transform:translateX(-50%);
+}
+.nav-center a{
+  font-family:var(--mono);font-size:11px;letter-spacing:1.5px;
+  color:var(--text-dim);padding:6px 14px;
+  border:1px solid transparent;
+  transition:all .2s;white-space:nowrap;
+}
+.nav-center a:hover{color:var(--accent);border-color:var(--border2);}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+
+/* Lang Switcher */
+.lang-btn{
+  font-family:var(--mono);font-size:11px;
+  padding:5px 11px;
+  background:var(--panel);border:1px solid var(--border);
+  color:var(--text-dim);cursor:pointer;
+  transition:all .2s;white-space:nowrap;
+}
+.lang-btn:hover,.lang-btn.active{
+  color:var(--accent);border-color:var(--accent);
+  box-shadow:0 0 10px var(--shadow);
+}
+.lang-dropdown{
+  position:relative;display:inline-block;
+}
+.lang-panel{
+  display:none;
+  position:absolute;top:calc(100% + 8px);right:0;
+  background:var(--panel);border:1px solid var(--border2);
+  min-width:160px;z-index:600;
+  box-shadow:0 8px 32px rgba(0,0,0,.4);
+}
+.lang-panel.open{display:block;}
+.lang-panel button{
+  display:block;width:100%;
+  font-family:var(--mono);font-size:12px;
+  padding:10px 16px;
+  background:none;border:none;
+  color:var(--text-dim);cursor:pointer;text-align:right;
+  transition:background .15s,color .15s;letter-spacing:1px;
+}
+.lang-panel button:hover{background:var(--panel2);color:var(--accent);}
+.lang-panel button.selected{color:var(--accent);}
+
+/* Theme Toggle */
+.theme-toggle{
+  width:44px;height:24px;
+  background:var(--panel2);
+  border:1px solid var(--border2);
+  border-radius:12px;cursor:pointer;
+  position:relative;transition:all .3s;
+  flex-shrink:0;
+}
+.theme-toggle::after{
+  content:'';
+  position:absolute;top:3px;right:3px;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--accent);
+  transition:transform .3s,background .3s;
+  box-shadow:0 0 8px var(--shadow);
+}
+[data-theme="light"] .theme-toggle::after{
+  transform:translateX(-20px);
+  background:var(--accent2);
+}
+.theme-icon{
+  font-size:13px;position:absolute;
+  top:50%;transform:translateY(-50%);
+  pointer-events:none;
+}
+.theme-icon.moon{right:6px}
+.theme-icon.sun{left:6px}
+
+/* ===== HERO ===== */
+#hero{
+  position:relative;z-index:2;
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:80px 80px 60px;
+  overflow:hidden;
+}
+.hero-glow{
+  position:absolute;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,200,255,.06) 0%,transparent 70%);
+  right:-200px;top:50%;transform:translateY(-50%);
+  pointer-events:none;
+}
+.hero-content{position:relative;max-width:680px}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;letter-spacing:3px;
+  color:var(--accent);border:1px solid var(--accent);
+  padding:6px 16px;margin-bottom:28px;
+  opacity:0;animation:fadeUp .6s .1s forwards;
+}
+.badge::before{
+  content:'';width:8px;height:8px;border-radius:50%;
+  background:var(--accent);
+  animation:blink 1.5s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-name{
+  font-size:clamp(52px,8vw,104px);
+  font-weight:900;line-height:.95;
+  margin-bottom:18px;
+  opacity:0;animation:fadeUp .7s .2s forwards;
+}
+.hero-name .line1{display:block;color:var(--text-head)}
+.hero-name .line2{
+  display:block;
+  color:transparent;
+  -webkit-text-stroke:2px var(--accent);
+}
+.hero-title-tag{
+  font-family:var(--mono);font-size:14px;
+  color:var(--accent2);letter-spacing:2px;
+  margin-bottom:24px;
+  opacity:0;animation:fadeUp .7s .3s forwards;
+}
+.hero-desc{
+  font-size:15px;color:var(--text-dim);line-height:2.2;
+  max-width:520px;margin-bottom:40px;
+  opacity:0;animation:fadeUp .7s .4s forwards;
+}
+.hero-cta{
+  display:flex;gap:14px;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .7s .5s forwards;
+}
+.btn-a{
+  display:inline-block;padding:14px 32px;
+  background:var(--accent);color:#000;
+  font-family:var(--mono);font-size:12px;letter-spacing:3px;font-weight:700;
+  transition:box-shadow .25s,transform .25s;
+}
+.btn-a:hover{box-shadow:var(--glow);transform:translateY(-3px)}
+.btn-b{
+  display:inline-block;padding:14px 32px;
+  border:1px solid var(--accent);color:var(--accent);
+  font-family:var(--mono);font-size:12px;letter-spacing:3px;
+  transition:background .25s,box-shadow .25s;
+}
+.btn-b:hover{background:rgba(0,200,255,.08);box-shadow:var(--glow)}
+
+/* Hero orbits */
+.orbit-wrap{
+  position:absolute;left:60px;top:50%;
+  transform:translateY(-50%);
+  width:300px;height:300px;
+  opacity:0;animation:fadeUp .8s .6s forwards;
+}
+.orbit{
+  position:absolute;inset:0;border-radius:50%;
+  border:1px solid rgba(0,200,255,.15);
+  animation:spin 18s linear infinite;
+}
+.orbit::before{
+  content:'';position:absolute;
+  top:-5px;left:50%;transform:translateX(-50%);
+  width:10px;height:10px;border-radius:50%;
+  background:var(--accent);box-shadow:var(--glow);
+}
+.orbit2{
+  inset:30px;border-color:rgba(255,94,26,.15);
+  animation-duration:12s;animation-direction:reverse;
+}
+.orbit2::before{background:var(--accent2);box-shadow:0 0 12px rgba(255,94,26,.5)}
+.orbit3{inset:60px;border-color:rgba(0,255,136,.1);animation-duration:8s}
+.orbit3::before{background:var(--accent3);box-shadow:0 0 12px rgba(0,255,136,.4)}
+.orbit-core{
+  position:absolute;inset:90px;
+  background:var(--panel);border-radius:50%;
+  border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:52px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(28px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== STATS ===== */
+.stats-row{
+  position:relative;z-index:2;
+  display:flex;gap:0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:var(--bg2);
+  overflow-x:auto;
+}
+.stat-item{
+  flex:1;min-width:140px;
+  padding:28px 32px;
+  border-left:1px solid var(--border);
+  display:flex;flex-direction:column;gap:4px;
+  transition:background .2s;
+}
+.stat-item:last-child{border-right:1px solid var(--border)}
+.stat-item:hover{background:var(--panel)}
+.stat-n{
+  font-family:var(--mono);font-size:38px;font-weight:700;
+  color:var(--accent);line-height:1;
+}
+.stat-l{font-size:13px;color:var(--text-dim);line-height:1.4}
+
+/* ===== SECTION BASE ===== */
+.section{
+  position:relative;z-index:2;
+  padding:100px 80px;
+}
+.alt-bg{background:var(--bg2)}
+.sec-head{margin-bottom:64px}
+.sec-tag{
+  font-family:var(--mono);font-size:11px;letter-spacing:4px;
+  color:var(--accent);display:block;margin-bottom:10px;
+}
+.sec-title{
+  font-size:clamp(32px,4vw,52px);font-weight:900;
+  color:var(--text-head);line-height:1.1;
+}
+.sec-title span{color:var(--accent)}
+.sec-line{
+  width:52px;height:3px;margin-top:16px;
+  background:linear-gradient(90deg,var(--accent),transparent);
+}
+
+/* ===== SERVICE SECTIONS ===== */
+/* CCTV */
+.cctv-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;align-items:center;
+}
+.cctv-visual{
+  position:relative;
+  background:var(--panel);
+  border:1px solid var(--border2);
+  padding:32px;
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.cam-card{
+  background:var(--bg);border:1px solid var(--border);
+  padding:20px 16px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  transition:border-color .3s;
+}
+.cam-card:hover{border-color:var(--accent)}
+.cam-icon{font-size:32px}
+.cam-name{font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:2px;text-align:center}
+.cam-status{
+  display:flex;align-items:center;gap:5px;
+  font-family:var(--mono);font-size:9px;color:var(--accent3);
+}
+.cam-status::before{
+  content:'';width:5px;height:5px;border-radius:50%;
+  background:var(--accent3);animation:blink 2s infinite;
+}
+.cctv-info{}
+.feature-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.feature-list li{
+  display:flex;align-items:flex-start;gap:12px;
+  font-size:14px;color:var(--text-dim);line-height:1.7;
+}
+.feature-list li::before{
+  content:'▸';color:var(--accent);flex-shrink:0;margin-top:2px;
+}
+.tech-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{
+  font-family:var(--mono);font-size:10px;letter-spacing:1.5px;
+  padding:5px 12px;
+  border:1px solid var(--border2);color:var(--text-dim);
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,200,255,.04)}
+
+/* Access Control */
+.access-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+}
+.access-card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:32px 28px;position:relative;overflow:hidden;
+  transition:transform .3s,border-color .3s;
+}
+.access-card::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s;
+}
+.access-card:hover{transform:translateY(-6px);border-color:var(--border2)}
+.access-card:hover::after{transform:scaleX(1)}
+.access-icon{font-size:44px;margin-bottom:16px;display:block}
+.access-title{font-size:17px;font-weight:700;color:var(--text-head);margin-bottom:8px}
+.access-desc{font-size:13px;color:var(--text-dim);line-height:1.9}
+.access-num{
+  position:absolute;top:20px;left:20px;
+  font-family:var(--mono);font-size:11px;color:var(--border2);
+}
+[dir="ltr"] .access-num{top:20px;right:20px;left:auto}
+
+/* Firewall */
+.fw-layout{
+  display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:start;
+}
+.fw-diagram{
+  background:var(--panel);border:1px solid var(--border2);
+  padding:32px;position:relative;
+}
+.fw-row{
+  display:flex;align-items:center;gap:0;margin-bottom:2px;
+}
+.fw-box{
+  flex:1;padding:14px 16px;
+  background:var(--bg);border:1px solid var(--border);
+  font-family:var(--mono);font-size:11px;color:var(--text-dim);
+  text-align:center;letter-spacing:1.5px;
+  transition:border-color .2s,color .2s;
+}
+.fw-box:hover{border-color:var(--accent);color:var(--accent)}
+.fw-box.core{
+  border-color:var(--accent);color:var(--accent);
+  background:rgba(0,200,255,.05);
+  font-size:13px;font-weight:700;
+  box-shadow:var(--glow);
+}
+.fw-arrow{
+  width:40px;text-align:center;
+  color:var(--text-dim);font-size:16px;flex-shrink:0;
+}
+.fw-features{display:flex;flex-direction:column;gap:16px}
+.fw-feat{
+  background:var(--panel);border:1px solid var(--border);
+  padding:20px;display:flex;gap:16px;align-items:flex-start;
+  transition:border-color .3s;
+}
+.fw-feat:hover{border-color:var(--accent)}
+.fw-feat-icon{font-size:28px;flex-shrink:0}
+.fw-feat-title{font-size:15px;font-weight:700;color:var(--text-head);margin-bottom:4px}
+.fw-feat-desc{font-size:13px;color:var(--text-dim);line-height:1.8}
+
+/* Networking */
+.net-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:2px;
+}
+.net-card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:28px;transition:all .3s;position:relative;
+  overflow:hidden;
+}
+.net-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  transform:scaleX(0);transition:transform .5s;
+}
+.net-card:hover{border-color:var(--border2);background:var(--panel2)}
+.net-card:hover::before{transform:scaleX(1)}
+.net-icon{font-size:36px;margin-bottom:14px}
+.net-title{
+  font-size:16px;font-weight:700;color:var(--text-head);
+  margin-bottom:6px;
+}
+.net-en{
+  font-family:var(--mono);font-size:10px;color:var(--accent);
+  letter-spacing:2px;margin-bottom:12px;display:block;
+}
+.net-desc{font-size:13px;color:var(--text-dim);line-height:1.9}
+
+/* Cabling */
+.cable-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;
+}
+.cable-types{display:flex;flex-direction:column;gap:16px}
+.cable-item{
+  display:flex;align-items:center;gap:20px;
+  background:var(--panel);border:1px solid var(--border);
+  padding:20px 24px;transition:border-color .3s,transform .3s;
+}
+.cable-item:hover{border-color:var(--accent);transform:translateX(-6px)}
+[dir="ltr"] .cable-item:hover{transform:translateX(6px)}
+.cable-stripe{
+  width:6px;height:60px;border-radius:3px;flex-shrink:0;
+}
+.cable-info{}
+.cable-name{font-size:16px;font-weight:700;color:var(--text-head);margin-bottom:4px}
+.cable-spec{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:1.5px;margin-bottom:6px}
+.cable-desc{font-size:13px;color:var(--text-dim)}
+.cable-specs{display:flex;flex-direction:column;gap:12px}
+.spec-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 20px;
+  background:var(--panel);border:1px solid var(--border);
+  font-size:13px;
+}
+.spec-key{color:var(--text-dim);font-family:var(--mono);font-size:11px;letter-spacing:1px}
+.spec-val{color:var(--accent3);font-family:var(--mono);font-size:12px}
+
+/* PBX */
+.pbx-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.pbx-diagram{
+  background:var(--panel);border:1px solid var(--border2);
+  padding:28px;
+}
+.pbx-title-d{
+  font-family:var(--mono);font-size:11px;color:var(--text-dim);
+  letter-spacing:3px;margin-bottom:20px;text-align:center;
+}
+.pbx-nodes{
+  display:flex;flex-direction:column;gap:8px;
+}
+.pbx-node{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px;
+  background:var(--bg);border:1px solid var(--border);
+  transition:border-color .2s;
+}
+.pbx-node:hover{border-color:var(--accent)}
+.pbx-node-icon{font-size:20px;flex-shrink:0}
+.pbx-node-label{font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:1.5px}
+.pbx-node-status{
+  margin-right:auto;margin-left:0;
+  font-family:var(--mono);font-size:9px;color:var(--accent3);
+  padding:2px 8px;border:1px solid rgba(0,255,136,.3);
+}
+[dir="ltr"] .pbx-node-status{margin-left:auto;margin-right:0}
+.pbx-connector{
+  width:2px;height:16px;
+  background:var(--border2);
+  margin:0 auto;
+}
+.pbx-features{display:flex;flex-direction:column;gap:14px}
+.pbx-feat{
+  background:var(--panel);border:1px solid var(--border);
+  padding:18px 22px;
+  display:flex;gap:14px;align-items:center;
+  transition:border-color .3s;
+}
+.pbx-feat:hover{border-color:var(--accent)}
+.pbx-feat-icon{font-size:24px;flex-shrink:0}
+.pbx-feat-text{}
+.pbx-feat-name{font-size:14px;font-weight:700;color:var(--text-head);margin-bottom:2px}
+.pbx-feat-desc{font-size:12px;color:var(--text-dim)}
+
+/* Password */
+.pw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.pw-card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:30px;position:relative;overflow:hidden;
+  transition:all .3s;
+}
+.pw-card:hover{border-color:rgba(255,94,26,.4);background:var(--panel2)}
+.pw-glow{
+  position:absolute;top:-40px;left:50%;transform:translateX(-50%);
+  width:120px;height:80px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,94,26,.1) 0%,transparent 70%);
+  pointer-events:none;
+}
+.pw-icon{font-size:40px;margin-bottom:16px;display:block}
+.pw-brand{
+  font-family:var(--mono);font-size:16px;font-weight:700;
+  color:var(--accent2);letter-spacing:2px;margin-bottom:8px;
+}
+.pw-title{font-size:15px;font-weight:700;color:var(--text-head);margin-bottom:10px}
+.pw-desc{font-size:13px;color:var(--text-dim);line-height:1.9}
+.pw-warning{
+  margin-top:12px;padding:8px 12px;
+  background:rgba(255,94,26,.06);
+  border:1px solid rgba(255,94,26,.2);
+  font-family:var(--mono);font-size:10px;
+  color:rgba(255,94,26,.8);letter-spacing:1px;
+}
+
+/* ===== CONTACT ===== */
+#contact{background:var(--bg)}
+.contact-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;
+}
+.contact-cards{display:flex;flex-direction:column;gap:14px}
+.contact-card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:22px 24px;
+  display:flex;align-items:center;gap:20px;
+  transition:border-color .3s,box-shadow .3s;cursor:default;
+}
+.contact-card:hover{border-color:var(--accent);box-shadow:var(--glow)}
+.cc-icon{
+  width:52px;height:52px;
+  background:var(--bg);border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;flex-shrink:0;
+}
+.cc-label{
+  font-family:var(--mono);font-size:10px;color:var(--text-dim);
+  letter-spacing:2px;margin-bottom:4px;
+}
+.cc-value{font-size:17px;font-weight:700;color:var(--text-head)}
+.cc-value.ltr{direction:ltr;text-align:right}
+[dir="ltr"] .cc-value.ltr{text-align:left}
+
+.contact-form{display:flex;flex-direction:column;gap:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-label{font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:2px}
+.form-ctrl{
+  background:var(--panel);border:1px solid var(--border);
+  color:var(--text);font-family:'Cairo',sans-serif;font-size:14px;
+  padding:12px 16px;outline:none;
+  transition:border-color .2s,box-shadow .2s;
+  width:100%;
+}
+.form-ctrl:focus{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+textarea.form-ctrl{height:120px;resize:vertical;text-align:inherit}
+.form-submit{
+  background:var(--accent);color:#000;border:none;
+  padding:16px;font-family:var(--mono);font-size:12px;
+  letter-spacing:3px;font-weight:700;cursor:pointer;
+  transition:box-shadow .2s,transform .2s;
+}
+.form-submit:hover{box-shadow:var(--glow);transform:translateY(-3px)}
+.form-ok{
+  display:none;padding:14px;text-align:center;
+  background:rgba(0,255,136,.06);border:1px solid rgba(0,255,136,.3);
+  font-family:var(--mono);font-size:11px;color:var(--accent3);letter-spacing:2px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  position:relative;z-index:2;
+  padding:28px 80px;
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;
+}
+footer p{font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:1.5px}
+footer span{color:var(--accent)}
+
+/* ===== LOADING SCREEN ===== */
+#loader{
+  position:fixed;inset:0;z-index:99999;
+  background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;
+  transition:opacity .6s ease, visibility .6s;
+}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-logo{
+  font-family:var(--mono);font-size:clamp(28px,5vw,52px);font-weight:700;
+  color:var(--accent);letter-spacing:6px;
+  animation:loaderPulse 1.5s ease-in-out infinite;
+}
+.loader-logo em{color:var(--accent2);font-style:normal}
+@keyframes loaderPulse{0%,100%{opacity:1;text-shadow:0 0 20px var(--accent)}50%{opacity:.5;text-shadow:none}}
+.loader-bar-wrap{
+  width:260px;height:2px;background:var(--border);position:relative;overflow:visible;
+}
+.loader-bar{
+  height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));
+  width:0%;transition:width .05s linear;position:relative;
+}
+.loader-bar::after{
+  content:'';position:absolute;right:-6px;top:50%;transform:translateY(-50%);
+  width:12px;height:12px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 12px var(--accent);
+}
+.loader-pct{
+  font-family:var(--mono);font-size:13px;color:var(--text-dim);letter-spacing:3px;
+}
+.loader-status{
+  font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:2px;
+  min-height:16px;text-align:center;
+}
+
+/* ===== CUSTOM CURSOR ===== */
+#cur-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--accent);
+  position:fixed;pointer-events:none;z-index:99998;
+  transform:translate(-50%,-50%);
+  transition:width .2s,height .2s,background .2s;
+  box-shadow:0 0 12px var(--accent),0 0 24px rgba(0,200,255,.4);
+}
+#cur-ring{
+  width:38px;height:38px;border-radius:50%;
+  border:1.5px solid rgba(0,200,255,.5);
+  position:fixed;pointer-events:none;z-index:99997;
+  transform:translate(-50%,-50%);
+  transition:width .3s,height .3s,border-color .3s;
+}
+#cur-trail{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(0,200,255,.25);
+  position:fixed;pointer-events:none;z-index:99996;
+  transform:translate(-50%,-50%);
+  transition:left .12s ease-out,top .12s ease-out;
+}
+body{cursor:none}
+a,button,[onclick]{cursor:none}
+@media(hover:none){#cur-dot,#cur-ring,#cur-trail{display:none}body,a,button,[onclick]{cursor:auto}}
+
+/* ===== PARTICLES CANVAS ===== */
+#particles-canvas{
+  position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+}
+[data-theme="light"] #particles-canvas{opacity:.2}
+
+/* ===== SEARCH BAR ===== */
+#search-wrap{
+  position:fixed;inset:0;z-index:8500;
+  background:rgba(0,0,0,.88);backdrop-filter:blur(12px);
+  display:none;align-items:flex-start;justify-content:center;
+  padding-top:120px;
+}
+#search-wrap.open{display:flex}
+.search-inner{width:min(680px,90vw)}
+.search-box{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--accent);
+  background:var(--panel);
+  box-shadow:var(--glow);
+}
+.search-icon{
+  padding:16px 20px;font-size:20px;color:var(--accent);flex-shrink:0;
+}
+#search-input{
+  flex:1;background:none;border:none;outline:none;
+  font-family:'Cairo',sans-serif;font-size:17px;color:var(--text-head);
+  padding:16px 0;
+}
+.search-close-btn{
+  padding:16px 20px;background:none;border:none;
+  font-family:var(--mono);font-size:13px;color:var(--text-dim);
+  cursor:none;transition:color .2s;
+}
+.search-close-btn:hover{color:var(--accent)}
+.search-results{margin-top:16px;display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow-y:auto}
+.search-hit{
+  padding:16px 20px;background:var(--panel);border:1px solid var(--border);
+  cursor:none;transition:border-color .2s,background .2s;
+  display:flex;align-items:center;gap:16px;
+}
+.search-hit:hover{border-color:var(--accent);background:var(--panel2)}
+.search-hit-icon{font-size:24px;flex-shrink:0}
+.search-hit-title{font-size:15px;font-weight:700;color:var(--text-head);margin-bottom:3px}
+.search-hit-desc{font-size:12px;color:var(--text-dim);font-family:var(--mono);letter-spacing:.5px}
+.search-empty{
+  text-align:center;padding:40px;
+  font-family:var(--mono);font-size:13px;color:var(--text-dim);letter-spacing:2px;
+}
+.search-hint{
+  margin-top:12px;
+  font-family:var(--mono);font-size:11px;color:var(--text-dim);
+  letter-spacing:1.5px;text-align:center;
+}
+.kbd{
+  display:inline-block;padding:2px 8px;
+  background:var(--panel);border:1px solid var(--border2);
+  border-radius:3px;font-size:11px;color:var(--text-dim);
+}
+
+/* ===== CERTIFICATIONS ===== */
+.cert-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+}
+.cert-card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:28px 20px;text-align:center;
+  position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s;
+}
+.cert-card::before{
+  content:'';position:absolute;
+  inset:0;background:linear-gradient(135deg,transparent 60%,rgba(0,200,255,.04));
+  pointer-events:none;
+}
+.cert-card:hover{border-color:var(--accent);transform:translateY(-5px)}
+.cert-logo{font-size:44px;margin-bottom:14px;display:block;filter:drop-shadow(0 0 8px rgba(0,200,255,.3))}
+.cert-vendor{
+  font-family:var(--mono);font-size:11px;color:var(--accent);
+  letter-spacing:3px;margin-bottom:6px;
+}
+.cert-name{font-size:14px;font-weight:700;color:var(--text-head);margin-bottom:8px;line-height:1.3}
+.cert-badge{
+  display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:2px;
+  padding:3px 10px;border:1px solid;margin-top:4px;
+}
+.cert-badge.verified{border-color:rgba(0,255,136,.4);color:var(--accent3)}
+.cert-badge.exp{border-color:rgba(255,94,26,.4);color:var(--accent2)}
+.cert-year{font-family:var(--mono);font-size:10px;color:var(--text-dim);margin-top:6px}
+@media(max-width:900px){.cert-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.cert-grid{grid-template-columns:1fr}}
+
+/* ===== SERVICE REQUEST FORM ===== */
+.req-layout{display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:start}
+.req-services{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px;
+}
+.req-svc{
+  background:var(--bg);border:2px solid var(--border);
+  padding:18px 16px;
+  display:flex;align-items:flex-start;gap:12px;
+  cursor:none;transition:all .25s;user-select:none;
+  position:relative;overflow:hidden;
+}
+.req-svc::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,200,255,.06),transparent);
+  opacity:0;transition:opacity .25s;
+}
+.req-svc:hover{border-color:var(--border2);}
+.req-svc:hover::before{opacity:1}
+.req-svc.on{
+  border-color:var(--accent);
+  background:rgba(0,200,255,.05);
+}
+.req-svc.on::before{opacity:1}
+.req-svc-icon{font-size:26px;flex-shrink:0;margin-top:1px}
+.req-svc-body{}
+.req-svc-name{font-size:14px;font-weight:700;color:var(--text-head);margin-bottom:3px}
+.req-svc-desc{font-size:11px;color:var(--text-dim);font-family:var(--mono);letter-spacing:.5px;line-height:1.5}
+.req-tick{
+  position:absolute;top:10px;left:10px;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:#000;font-weight:700;
+  transform:scale(0);transition:transform .2s;
+}
+[dir="ltr"] .req-tick{left:auto;right:10px}
+.req-svc.on .req-tick{transform:scale(1)}
+
+.req-panel{
+  background:var(--panel);border:1px solid var(--border2);
+  padding:28px;position:sticky;top:80px;
+}
+.req-panel-title{
+  font-family:var(--mono);font-size:11px;color:var(--text-dim);
+  letter-spacing:3px;margin-bottom:20px;
+}
+.req-selected-list{
+  display:flex;flex-direction:column;gap:8px;
+  min-height:60px;margin-bottom:20px;
+}
+.req-sel-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;
+  background:var(--bg);border:1px solid var(--border);
+  font-size:13px;color:var(--text);
+  animation:slideIn .2s ease;
+}
+@keyframes slideIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.req-sel-icon{font-size:16px;flex-shrink:0}
+.req-empty{
+  font-family:var(--mono);font-size:11px;color:var(--text-dim);
+  letter-spacing:2px;padding:16px;text-align:center;
+  border:1px dashed var(--border);
+}
+.req-divider{height:1px;background:var(--border);margin:16px 0}
+.req-client{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.req-count{
+  font-family:var(--mono);font-size:28px;font-weight:700;
+  color:var(--accent);margin-bottom:4px;
+}
+.req-count-label{font-size:12px;color:var(--text-dim);font-family:var(--mono);margin-bottom:16px}
+.req-send{
+  display:block;width:100%;padding:16px;text-align:center;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:#fff;border:none;
+  font-family:var(--mono);font-size:12px;letter-spacing:3px;font-weight:700;
+  cursor:none;transition:box-shadow .2s,transform .2s;
+}
+.req-send:hover{box-shadow:0 0 24px rgba(37,211,102,.4);transform:translateY(-2px)}
+.req-send:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.req-note{font-size:11px;color:var(--text-dim);text-align:center;margin-top:8px;font-family:var(--mono)}
+@media(max-width:900px){
+  .req-layout{grid-template-columns:1fr}
+  .req-services{grid-template-columns:1fr}
+  .req-panel{position:static}
+}
+  opacity:0;transform:translateY(24px);
+  transition:opacity .65s ease,transform .65s ease;
+}
+.reveal.up{opacity:1;transform:none}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .nav-center{display:none}
+  .cctv-grid,.fw-layout,.cable-layout,.pbx-grid,.contact-layout{grid-template-columns:1fr}
+  .net-grid{grid-template-columns:repeat(2,1fr)}
+  .access-grid,.pw-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  nav{padding:0 20px}
+  #hero,.section{padding:80px 20px 60px}
+  .hero-name{font-size:52px}
+  .orbit-wrap{display:none}
+  .net-grid,.access-grid,.pw-grid{grid-template-columns:1fr}
+  .stats-row{flex-wrap:wrap}
+  .form-row{grid-template-columns:1fr}
+  footer{padding:24px 20px;flex-direction:column;text-align:center}
+}
+
+/* ===== WELCOME POPUP ===== */
+#welcome-overlay{
+  position:fixed;inset:0;z-index:9000;
+  background:rgba(0,0,0,.85);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;animation:fadeIn .5s .3s forwards;
+}
+@keyframes fadeIn{to{opacity:1}}
+#welcome-box{
+  background:var(--panel);border:1px solid var(--accent);
+  max-width:480px;width:90%;padding:48px 40px;text-align:center;
+  position:relative;box-shadow:0 0 60px rgba(0,200,255,.2);
+  animation:scaleIn .5s .4s both;
+}
+@keyframes scaleIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.welcome-icon{font-size:56px;margin-bottom:16px;display:block}
+.welcome-title{font-size:26px;font-weight:900;color:var(--text-head);margin-bottom:10px}
+.welcome-sub{font-size:14px;color:var(--text-dim);line-height:2;margin-bottom:28px}
+.welcome-close{
+  width:100%;padding:14px;background:var(--accent);color:#000;
+  border:none;font-family:var(--mono);font-size:13px;letter-spacing:3px;
+  font-weight:700;cursor:pointer;transition:box-shadow .2s;
+}
+.welcome-close:hover{box-shadow:var(--glow)}
+.welcome-skip{
+  display:block;margin-top:12px;font-family:var(--mono);font-size:11px;
+  color:var(--text-dim);cursor:pointer;letter-spacing:2px;
+}
+.welcome-skip:hover{color:var(--accent)}
+
+/* ===== PORTFOLIO GALLERY ===== */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:3px;
+}
+.gallery-item{
+  position:relative;overflow:hidden;
+  aspect-ratio:4/3;cursor:pointer;
+  background:var(--panel);border:1px solid var(--border);
+}
+.gallery-item:first-child{grid-column:span 2;grid-row:span 2}
+.gallery-thumb{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:48px;
+  background:linear-gradient(135deg,var(--panel) 0%,var(--panel2) 100%);
+  transition:transform .4s;
+}
+.gallery-item:hover .gallery-thumb{transform:scale(1.08)}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:rgba(0,0,0,.7);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:8px;
+  opacity:0;transition:opacity .3s;
+  padding:20px;text-align:center;
+}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-cat{
+  font-family:var(--mono);font-size:10px;color:var(--accent);
+  letter-spacing:3px;border:1px solid var(--accent);padding:3px 10px;
+}
+.gallery-name{font-size:15px;font-weight:700;color:#fff}
+.gallery-loc{font-size:12px;color:rgba(255,255,255,.6);font-family:var(--mono)}
+
+/* Lightbox */
+#lightbox{
+  position:fixed;inset:0;z-index:8000;
+  background:rgba(0,0,0,.95);
+  display:none;align-items:center;justify-content:center;
+  flex-direction:column;gap:20px;
+}
+#lightbox.open{display:flex}
+#lightbox-icon{font-size:100px}
+#lightbox-title{font-size:22px;font-weight:700;color:#fff}
+#lightbox-desc{font-size:14px;color:rgba(255,255,255,.5);font-family:var(--mono);letter-spacing:2px}
+#lightbox-close{
+  position:absolute;top:24px;left:24px;
+  width:44px;height:44px;
+  background:var(--panel);border:1px solid var(--border2);
+  color:var(--text);font-size:20px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .2s;
+}
+#lightbox-close:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ===== TESTIMONIALS ===== */
+.testi-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.testi-card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:28px;position:relative;
+  transition:border-color .3s,transform .3s;
+}
+.testi-card:hover{border-color:var(--border2);transform:translateY(-4px)}
+.testi-quote{
+  font-size:48px;color:var(--accent);opacity:.2;
+  position:absolute;top:16px;left:20px;
+  font-family:serif;line-height:1;
+}
+[dir="ltr"] .testi-quote{left:auto;right:20px}
+.testi-text{
+  font-size:14px;color:var(--text-dim);line-height:2;
+  margin-bottom:20px;padding-top:24px;font-style:italic;
+}
+.testi-author{display:flex;align-items:center;gap:14px}
+.testi-avatar{
+  width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.testi-name{font-size:15px;font-weight:700;color:var(--text-head)}
+.testi-role{font-size:12px;color:var(--text-dim);font-family:var(--mono);letter-spacing:1px}
+.stars{color:#ffc107;font-size:13px;margin-bottom:4px;letter-spacing:2px}
+
+/* ===== PRICING ===== */
+.pricing-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+}
+.price-card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:40px 32px;position:relative;
+  transition:transform .3s,box-shadow .3s;
+  display:flex;flex-direction:column;
+}
+.price-card.featured{
+  background:var(--panel2);
+  border-color:var(--accent);
+  transform:translateY(-10px) scaleX(1.02);
+  box-shadow:var(--glow),0 20px 60px rgba(0,0,0,.4);
+  z-index:1;
+}
+.price-badge{
+  position:absolute;top:-1px;left:50%;transform:translateX(-50%);
+  background:var(--accent);color:#000;
+  font-family:var(--mono);font-size:10px;letter-spacing:2px;
+  padding:4px 16px;font-weight:700;white-space:nowrap;
+}
+.price-plan{
+  font-family:var(--mono);font-size:11px;color:var(--text-dim);
+  letter-spacing:3px;margin-bottom:12px;
+}
+.price-name{font-size:22px;font-weight:900;color:var(--text-head);margin-bottom:20px}
+.price-amount{
+  font-family:var(--mono);font-size:40px;font-weight:700;
+  color:var(--accent);line-height:1;margin-bottom:6px;
+}
+.price-amount span{font-size:16px;color:var(--text-dim)}
+.price-period{font-size:12px;color:var(--text-dim);margin-bottom:28px;font-family:var(--mono)}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:12px;flex:1;margin-bottom:28px}
+.price-features li{
+  font-size:13px;color:var(--text-dim);display:flex;gap:10px;align-items:flex-start;
+}
+.price-features li::before{content:'✓';color:var(--accent3);flex-shrink:0;font-weight:700}
+.price-features li.no::before{content:'✗';color:var(--text-dim)}
+.price-features li.no{opacity:.5}
+.price-btn{
+  display:block;text-align:center;padding:14px;
+  border:1px solid var(--accent);color:var(--accent);
+  font-family:var(--mono);font-size:12px;letter-spacing:2px;
+  transition:background .2s,box-shadow .2s;cursor:pointer;background:none;width:100%;
+}
+.price-card.featured .price-btn{background:var(--accent);color:#000;font-weight:700}
+.price-btn:hover{background:rgba(0,200,255,.1);box-shadow:var(--glow)}
+.price-card.featured .price-btn:hover{background:var(--accent);box-shadow:var(--glow)}
+@media(max-width:900px){
+  .pricing-grid,.testi-grid,.gallery-grid{grid-template-columns:1fr}
+  .gallery-item:first-child{grid-column:auto;grid-row:auto}
+  .price-card.featured{transform:none}
+}
+
+/* ===== BOOKING MODAL ===== */
+#booking-modal{
+  position:fixed;inset:0;z-index:7000;
+  background:rgba(0,0,0,.85);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;
+}
+#booking-modal.open{display:flex}
+.booking-box{
+  background:var(--panel);border:1px solid var(--border2);
+  max-width:560px;width:92%;
+  max-height:90vh;overflow-y:auto;
+  padding:40px;position:relative;
+  box-shadow:0 0 60px rgba(0,0,0,.5);
+  animation:scaleIn .3s both;
+}
+.booking-close{
+  position:absolute;top:16px;left:16px;
+  background:none;border:1px solid var(--border);color:var(--text-dim);
+  width:36px;height:36px;cursor:pointer;font-size:16px;
+  transition:all .2s;
+}
+.booking-close:hover{border-color:var(--accent);color:var(--accent)}
+.booking-title{font-size:22px;font-weight:900;color:var(--text-head);margin-bottom:6px}
+.booking-sub{font-size:13px;color:var(--text-dim);margin-bottom:28px;font-family:var(--mono);letter-spacing:1px}
+.time-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.slot-btn{
+  padding:10px 6px;text-align:center;
+  background:var(--bg);border:1px solid var(--border);
+  font-family:var(--mono);font-size:11px;color:var(--text-dim);
+  cursor:pointer;transition:all .2s;
+}
+.slot-btn:hover,.slot-btn.selected{border-color:var(--accent);color:var(--accent);background:rgba(0,200,255,.05)}
+.slot-btn.taken{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.day-nav{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto}
+.day-btn{
+  flex-shrink:0;padding:10px 16px;
+  background:var(--bg);border:1px solid var(--border);
+  font-family:var(--mono);font-size:11px;color:var(--text-dim);
+  cursor:pointer;transition:all .2s;text-align:center;min-width:70px;
+}
+.day-btn:hover,.day-btn.selected{border-color:var(--accent);color:var(--accent);background:rgba(0,200,255,.05)}
+.day-name{font-size:10px;letter-spacing:1px}
+.day-num{font-size:18px;font-weight:700}
+
+/* ===== AI CHATBOT ===== */
+#chat-btn{
+  position:fixed;bottom:28px;right:28px;z-index:6000;
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;
+  box-shadow:0 4px 24px rgba(0,200,255,.4);
+  transition:transform .25s,box-shadow .25s;
+}
+[dir="rtl"] #chat-btn{right:auto;left:28px}
+#chat-btn:hover{transform:scale(1.1);box-shadow:0 6px 32px rgba(0,200,255,.6)}
+.chat-badge{
+  position:absolute;top:-4px;left:-4px;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--accent3);
+  font-size:10px;font-weight:700;color:#000;
+  display:flex;align-items:center;justify-content:center;
+  animation:blink 2s infinite;
+}
+#chat-panel{
+  position:fixed;bottom:100px;right:28px;z-index:6000;
+  width:360px;max-height:520px;
+  background:var(--panel);border:1px solid var(--border2);
+  box-shadow:0 12px 48px rgba(0,0,0,.5);
+  display:none;flex-direction:column;
+  animation:scaleIn .25s both;
+  transform-origin:bottom right;
+}
+[dir="rtl"] #chat-panel{right:auto;left:28px;transform-origin:bottom left}
+#chat-panel.open{display:flex}
+.chat-head{
+  padding:16px 20px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;gap:12px;
+}
+.chat-head-avatar{font-size:24px;width:40px;height:40px;background:rgba(0,0,0,.2);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.chat-head-name{font-weight:700;color:#000;font-size:15px}
+.chat-head-status{font-size:11px;color:rgba(0,0,0,.6);font-family:var(--mono)}
+.chat-head-close{margin-right:auto;margin-left:0;background:none;border:none;color:rgba(0,0,0,.6);cursor:pointer;font-size:18px;padding:4px}
+[dir="ltr"] .chat-head-close{margin-left:auto;margin-right:0}
+.chat-msgs{
+  flex:1;overflow-y:auto;padding:16px;
+  display:flex;flex-direction:column;gap:12px;
+  min-height:0;max-height:320px;
+}
+.chat-msg{
+  max-width:84%;
+  padding:12px 14px;
+  font-size:13px;line-height:1.7;
+}
+.chat-msg.bot{
+  background:var(--panel2);border:1px solid var(--border);
+  border-radius:0 12px 12px 12px;
+  align-self:flex-start;color:var(--text);
+}
+[dir="rtl"] .chat-msg.bot{border-radius:12px 0 12px 12px}
+.chat-msg.user{
+  background:var(--accent);color:#000;
+  border-radius:12px 12px 0 12px;
+  align-self:flex-end;font-weight:600;
+}
+[dir="rtl"] .chat-msg.user{border-radius:12px 12px 12px 0}
+.chat-typing{
+  display:none;padding:10px 14px;
+  background:var(--panel2);border:1px solid var(--border);
+  align-self:flex-start;
+  border-radius:0 12px 12px 12px;
+}
+.chat-typing span{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--text-dim);display:inline-block;margin:0 2px;
+  animation:typingDot 1.2s infinite;
+}
+.chat-typing span:nth-child(2){animation-delay:.2s}
+.chat-typing span:nth-child(3){animation-delay:.4s}
+@keyframes typingDot{0%,80%,100%{transform:scale(1);opacity:.4}40%{transform:scale(1.3);opacity:1}}
+.chat-footer{
+  padding:12px;
+  border-top:1px solid var(--border);
+  display:flex;gap:8px;
+}
+.chat-input{
+  flex:1;background:var(--bg);border:1px solid var(--border);
+  color:var(--text);font-family:'Cairo',sans-serif;font-size:13px;
+  padding:10px 14px;outline:none;
+  transition:border-color .2s;
+}
+.chat-input:focus{border-color:var(--accent)}
+.chat-send{
+  background:var(--accent);border:none;color:#000;
+  padding:10px 16px;cursor:pointer;font-size:18px;
+  transition:box-shadow .2s;
+}
+.chat-send:hover{box-shadow:var(--glow)}
+.chat-quick{
+  padding:8px 12px;
+  display:flex;flex-wrap:wrap;gap:6px;
+  border-top:1px solid var(--border);
+}
+.quick-btn{
+  font-size:11px;font-family:var(--mono);
+  padding:5px 10px;
+  background:var(--bg);border:1px solid var(--border);
+  color:var(--text-dim);cursor:pointer;
+  transition:all .2s;letter-spacing:.5px;
+}
+.quick-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ===== CV DOWNLOAD BUTTON ===== */
+.cv-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 16px;
+  border:1px solid var(--accent2);color:var(--accent2);
+  font-family:var(--mono);font-size:11px;letter-spacing:2px;
+  cursor:pointer;background:none;
+  transition:all .2s;white-space:nowrap;
+}
+.cv-btn:hover{background:rgba(255,94,26,.08);box-shadow:0 0 16px rgba(255,94,26,.3)}
+</style>
+</head>
+<body>
+
+<!-- ===== LOADING SCREEN ===== -->
+<div id="loader">
+  <div class="loader-logo">WH<em>.</em>HAZZAZI</div>
+  <div>
+    <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+    <div class="loader-pct" id="loaderPct" style="text-align:center;margin-top:10px">0%</div>
+  </div>
+  <div class="loader-status" id="loaderStatus">جاري التحميل...</div>
+</div>
+
+<!-- ===== CURSOR ===== -->
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+<div id="cur-trail"></div>
+
+<!-- ===== PARTICLES ===== -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- ===== SEARCH ===== -->
+<div id="search-wrap">
+  <div class="search-inner">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input id="search-input" type="text" placeholder="ابحث عن خدمة... مثال: كاميرات، شبكات، فايروول" autocomplete="off">
+      <button class="search-close-btn" onclick="closeSearch()">ESC</button>
+    </div>
+    <div class="search-hint">اضغط <span class="kbd">ESC</span> للإغلاق · <span class="kbd">Enter</span> للانتقال</div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="grid-bg"></div>
+<div id="progress"></div>
+
+<!-- ===== WELCOME POPUP ===== -->
+<div id="welcome-overlay">
+  <div id="welcome-box">
+    <span class="welcome-icon">👋</span>
+    <div class="welcome-title">أهلاً وسهلاً!</div>
+    <p class="welcome-sub">مرحباً بك في موقع <strong>وهاج هزازي</strong><br>مهندس متخصص في الشبكات والأمن التقني<br><span style="color:var(--accent);font-family:var(--mono);font-size:12px">+966 592 973 183</span></p>
+    <button class="welcome-close" onclick="closeWelcome()">ابدأ الاستعراض // EXPLORE</button>
+    <span class="welcome-skip" onclick="closeWelcome()">تخطي ←</span>
+  </div>
+</div>
+
+<!-- ===== LIGHTBOX ===== -->
+<div id="lightbox">
+  <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+  <div id="lightbox-icon">📷</div>
+  <div id="lightbox-title">اسم المشروع</div>
+  <div id="lightbox-desc">التصنيف · الموقع</div>
+</div>
+
+<!-- ===== BOOKING MODAL ===== -->
+<div id="booking-modal">
+  <div class="booking-box">
+    <button class="booking-close" onclick="closeBooking()">✕</button>
+    <div class="booking-title">📅 احجز موعداً</div>
+    <p class="booking-sub">// SCHEDULE A CONSULTATION</p>
+    <div class="form-group" style="margin-bottom:16px">
+      <label class="form-label">// اختر اليوم</label>
+      <div class="day-nav" id="dayNav"></div>
+    </div>
+    <div class="form-group" style="margin-bottom:16px">
+      <label class="form-label">// اختر الوقت</label>
+      <div class="time-slots" id="timeSlots"></div>
+    </div>
+    <div class="form-row" style="margin-bottom:16px">
+      <div class="form-group">
+        <label class="form-label">// اسمك</label>
+        <input class="form-ctrl" id="bk_name" type="text" placeholder="الاسم">
+      </div>
+      <div class="form-group">
+        <label class="form-label">// جوالك</label>
+        <input class="form-ctrl" id="bk_phone" type="tel" placeholder="05XXXXXXXX">
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:20px">
+      <label class="form-label">// نوع الاستشارة</label>
+      <select class="form-ctrl" id="bk_type" style="cursor:pointer">
+        <option>كاميرات المراقبة CCTV</option>
+        <option>Access Control</option>
+        <option>Firewall وأمن الشبكات</option>
+        <option>Networking</option>
+        <option>Cabling</option>
+        <option>PBX</option>
+        <option>Password Recovery</option>
+        <option>أخرى</option>
+      </select>
+    </div>
+    <button class="form-submit" onclick="submitBooking()" style="width:100%">تأكيد الحجز // CONFIRM</button>
+    <div class="form-ok" id="bk_ok" style="display:none;margin-top:12px">✓ تم الحجز! سأتواصل معك لتأكيد الموعد.</div>
+  </div>
+</div>
+
+<!-- ===== AI CHATBOT ===== -->
+<button id="chat-btn" onclick="toggleChat()">
+  <span>🤖</span>
+  <span class="chat-badge">1</span>
+</button>
+<div id="chat-panel">
+  <div class="chat-head">
+    <div class="chat-head-avatar">🤖</div>
+    <div>
+      <div class="chat-head-name">مساعد وهاج</div>
+      <div class="chat-head-status">● متاح الآن</div>
+    </div>
+    <button class="chat-head-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs">
+    <div class="chat-msg bot">مرحباً! 👋 أنا مساعد المهندس وهاج هزازي. كيف أقدر أساعدك اليوم؟</div>
+  </div>
+  <div class="chat-typing" id="chatTyping">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="chat-quick" id="chatQuick">
+    <button class="quick-btn" onclick="quickSend('ما هي خدماتك؟')">الخدمات</button>
+    <button class="quick-btn" onclick="quickSend('كيف أتواصل معك؟')">التواصل</button>
+    <button class="quick-btn" onclick="quickSend('ما أسعار الخدمات؟')">الأسعار</button>
+    <button class="quick-btn" onclick="quickSend('كم سنوات خبرتك؟')">الخبرة</button>
+  </div>
+  <div class="chat-footer">
+    <input class="chat-input" id="chatInput" placeholder="اكتب سؤالك..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- ========= NAV ========= -->
+<nav>
+  <div class="nav-logo">WH<em>.</em>HAZZAZI</div>
+
+  <div class="nav-center" id="navLinks">
+    <a href="#cctv"   data-i18n="nav_cctv">كاميرات</a>
+    <a href="#access" data-i18n="nav_access">أكسس</a>
+    <a href="#fw"     data-i18n="nav_fw">فايروول</a>
+    <a href="#net"    data-i18n="nav_net">شبكات</a>
+    <a href="#cable"  data-i18n="nav_cable">كابلات</a>
+    <a href="#pbx"    data-i18n="nav_pbx">PBX</a>
+    <a href="#pw"     data-i18n="nav_pw">كلمات المرور</a>
+    <a href="#contact" data-i18n="nav_contact">تواصل</a>
+  </div>
+
+  <div class="nav-right">
+    <button class="lang-btn" onclick="openSearch()" style="font-size:16px;padding:5px 13px" title="بحث">🔍</button>
+    <div class="lang-dropdown">
+      <button class="lang-btn" id="langBtn">🌐 AR</button>
+      <div class="lang-panel" id="langPanel">
+        <button onclick="setLang('ar')"  class="selected">🇸🇦 العربية</button>
+        <button onclick="setLang('en')">🇺🇸 English</button>
+        <button onclick="setLang('fr')">🇫🇷 Français</button>
+        <button onclick="setLang('es')">🇪🇸 Español</button>
+        <button onclick="setLang('de')">🇩🇪 Deutsch</button>
+        <button onclick="setLang('tr')">🇹🇷 Türkçe</button>
+        <button onclick="setLang('ru')">🇷🇺 Русский</button>
+        <button onclick="setLang('zh')">🇨🇳 中文</button>
+        <button onclick="setLang('hi')">🇮🇳 हिंदी</button>
+        <button onclick="setLang('ur')">🇵🇰 اردو</button>
+      </div>
+    </div>
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+      <span class="theme-icon moon">🌙</span>
+      <span class="theme-icon sun">☀️</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ========= HERO ========= -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="orbit-wrap">
+    <div class="orbit"></div>
+    <div class="orbit orbit2"></div>
+    <div class="orbit orbit3"></div>
+    <div class="orbit-core">⚙️</div>
+  </div>
+  <div class="hero-content">
+    <div class="badge" data-i18n="hero_badge">مهندس شبكات وأمن تقني</div>
+    <h1 class="hero-name">
+      <span class="line1">وهاج</span>
+      <span class="line2">هزازي</span>
+    </h1>
+    <p class="hero-title-tag">NETWORK · SECURITY · INFRASTRUCTURE</p>
+    <p class="hero-desc" data-i18n="hero_desc">
+      خبرة شاملة في تصميم وتنفيذ البنية التحتية التقنية — أنظمة المراقبة، الشبكات، الفايروول، مراكز الاتصال، والخوادم.
+    </p>
+    <div class="hero-cta">
+      <a href="#cctv"    class="btn-a" data-i18n="hero_btn1">استعرض الخدمات</a>
+      <a href="#contact" class="btn-b" data-i18n="hero_btn2">تواصل معي</a>
+      <button class="btn-b" onclick="openBooking()" style="cursor:pointer">📅 احجز موعد</button>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat-item reveal">
+    <span class="stat-n" data-target="10" data-suffix="+">0</span>
+    <span class="stat-l" data-i18n="stat1">سنوات خبرة</span>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-n" data-target="300" data-suffix="+">0</span>
+    <span class="stat-l" data-i18n="stat2">مشروع منجز</span>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-n" data-target="7">0</span>
+    <span class="stat-l" data-i18n="stat3">تخصصات تقنية</span>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-n" data-target="10">0</span>
+    <span class="stat-l" data-i18n="stat4">لغات مدعومة</span>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-n">24/7</span>
+    <span class="stat-l" data-i18n="stat5">دعم فني</span>
+  </div>
+</div>
+
+<!-- ========= 1. CCTV ========= -->
+<section id="cctv" class="section reveal">
+  <div class="sec-head">
+    <span class="sec-tag">// 01 · SURVEILLANCE</span>
+    <h2 class="sec-title" data-i18n="cctv_title">كاميرات <span>المراقبة</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="cctv-grid">
+    <div class="cctv-info">
+      <p style="font-size:15px;color:var(--text-dim);line-height:2.2;margin-bottom:20px" data-i18n="cctv_desc">
+        تصميم وتركيب وبرمجة أنظمة المراقبة الأنالوج والـ IP للمنشآت التجارية والسكنية والصناعية — من التخطيط والتمديد حتى الضبط الكامل وربط التطبيق.
+      </p>
+      <ul class="feature-list" id="cctvFeatures">
+        <li data-i18n="cctv_f1">كاميرات IP عالية الدقة حتى 4K مع Night Vision</li>
+        <li data-i18n="cctv_f2">أنظمة DVR/NVR مع تخزين سحابي ومحلي</li>
+        <li data-i18n="cctv_f3">كاميرات PTZ للتحكم الكامل والتتبع الذكي</li>
+        <li data-i18n="cctv_f4">ربط الكاميرات عن بعد عبر التطبيق والمتصفح</li>
+        <li data-i18n="cctv_f5">تمديد كابلات CoAx وUTP وFiber وتركيب الحوامل</li>
+      </ul>
+      <div class="tech-chips" style="margin-top:24px">
+        <span class="chip">Hikvision</span><span class="chip">Dahua</span>
+        <span class="chip">Uniview</span><span class="chip">AXIS</span>
+        <span class="chip">DVR/NVR</span><span class="chip">PTZ</span>
+        <span class="chip">4K / 8MP</span><span class="chip">AI Analytics</span>
+      </div>
+    </div>
+    <div class="cctv-visual">
+      <div class="cam-card"><span class="cam-icon">📷</span><span class="cam-name">IP DOME</span><span class="cam-status">ONLINE</span></div>
+      <div class="cam-card"><span class="cam-icon">🎥</span><span class="cam-name">IP BULLET</span><span class="cam-status">ONLINE</span></div>
+      <div class="cam-card"><span class="cam-icon">🔭</span><span class="cam-name">PTZ CAM</span><span class="cam-status">ONLINE</span></div>
+      <div class="cam-card"><span class="cam-icon">📡</span><span class="cam-name">ANALOG</span><span class="cam-status">ONLINE</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= 2. ACCESS CONTROL ========= -->
+<section id="access" class="section alt-bg reveal">
+  <div class="sec-head">
+    <span class="sec-tag">// 02 · ACCESS CONTROL</span>
+    <h2 class="sec-title" data-i18n="ac_title">التحكم في <span>الدخول</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="access-grid">
+    <div class="access-card">
+      <span class="access-num">01</span>
+      <span class="access-icon">🔐</span>
+      <div class="access-title" data-i18n="ac_c1t">الأقفال الذكية</div>
+      <p class="access-desc" data-i18n="ac_c1d">تركيب وبرمجة أقفال ذكية بتقنية RFID والبطاقات والبصمة ورمز PIN وتطبيق الهاتف.</p>
+    </div>
+    <div class="access-card">
+      <span class="access-num">02</span>
+      <span class="access-icon">👁️</span>
+      <div class="access-title" data-i18n="ac_c2t">بصمة العين والوجه</div>
+      <p class="access-desc" data-i18n="ac_c2d">أنظمة تعرف بيومترية متقدمة — بصمة الإصبع، الوجه، قزحية العين لأعلى مستويات الأمان.</p>
+    </div>
+    <div class="access-card">
+      <span class="access-num">03</span>
+      <span class="access-icon">🚧</span>
+      <div class="access-title" data-i18n="ac_c3t">بوابات التحكم</div>
+      <p class="access-desc" data-i18n="ac_c3d">تركيب بوابات Turnstile وFlap Barrier للمداخل مع ربطها بأنظمة الحضور والانصراف.</p>
+    </div>
+    <div class="access-card">
+      <span class="access-num">04</span>
+      <span class="access-icon">🏢</span>
+      <div class="access-title" data-i18n="ac_c4t">إدارة مركزية</div>
+      <p class="access-desc" data-i18n="ac_c4d">برمجيات إدارة مركزية لصلاحيات المستخدمين وسجلات الدخول والتقارير اللحظية.</p>
+    </div>
+    <div class="access-card">
+      <span class="access-num">05</span>
+      <span class="access-icon">🔔</span>
+      <div class="access-title" data-i18n="ac_c5t">ربط نظام الإنذار</div>
+      <p class="access-desc" data-i18n="ac_c5d">تكامل مع أنظمة الإنذار والحريق وكاميرات المراقبة لنظام أمني متكامل.</p>
+    </div>
+    <div class="access-card">
+      <span class="access-num">06</span>
+      <span class="access-icon">🌐</span>
+      <div class="access-title" data-i18n="ac_c6t">التحكم عن بعد</div>
+      <p class="access-desc" data-i18n="ac_c6d">فتح وقفل الأبواب وإدارة الصلاحيات عن بعد عبر التطبيق في أي وقت ومن أي مكان.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========= 3. FIREWALL ========= -->
+<section id="fw" class="section reveal">
+  <div class="sec-head">
+    <span class="sec-tag">// 03 · FIREWALL & SECURITY</span>
+    <h2 class="sec-title" data-i18n="fw_title">الفايروول <span>وأمن الشبكات</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="fw-layout">
+    <div class="fw-diagram">
+      <p class="pbx-title-d">NETWORK SECURITY ARCHITECTURE</p>
+      <div class="fw-row"><div class="fw-box">🌐 INTERNET</div></div>
+      <div style="text-align:center;color:var(--text-dim);padding:4px">↕</div>
+      <div class="fw-row"><div class="fw-box core">🔥 FIREWALL / UTM</div></div>
+      <div style="text-align:center;color:var(--text-dim);padding:4px">↕</div>
+      <div class="fw-row" style="gap:8px">
+        <div class="fw-box">🖥️ DMZ</div>
+        <div class="fw-box">🔒 LAN</div>
+        <div class="fw-box">📶 WiFi</div>
+      </div>
+      <div style="text-align:center;color:var(--text-dim);padding:4px">↕</div>
+      <div class="fw-row"><div class="fw-box">👥 END USERS</div></div>
+      <div class="tech-chips" style="margin-top:20px">
+        <span class="chip">FortiGate</span><span class="chip">pfSense</span>
+        <span class="chip">Cisco ASA</span><span class="chip">SonicWall</span>
+        <span class="chip">Juniper SRX</span><span class="chip">OPNsense</span>
+      </div>
+    </div>
+    <div class="fw-features">
+      <div class="fw-feat">
+        <span class="fw-feat-icon">🛡️</span>
+        <div>
+          <div class="fw-feat-title" data-i18n="fw_f1t">UTM & Next-Gen Firewall</div>
+          <p class="fw-feat-desc" data-i18n="fw_f1d">تهيئة جدران الحماية المتقدمة مع IPS/IDS وفلترة المحتوى والحماية من التهديدات المتطورة.</p>
+        </div>
+      </div>
+      <div class="fw-feat">
+        <span class="fw-feat-icon">🔑</span>
+        <div>
+          <div class="fw-feat-title" data-i18n="fw_f2t">VPN Site-to-Site & Remote</div>
+          <p class="fw-feat-desc" data-i18n="fw_f2d">إعداد VPN لربط الفروع بشكل آمن والوصول عن بعد للموظفين عبر IPSec وSSL وWireGuard.</p>
+        </div>
+      </div>
+      <div class="fw-feat">
+        <span class="fw-feat-icon">📊</span>
+        <div>
+          <div class="fw-feat-title" data-i18n="fw_f3t">QoS وإدارة النطاق الترددي</div>
+          <p class="fw-feat-desc" data-i18n="fw_f3d">تحديد أولويات حركة البيانات وضمان جودة الخدمة للتطبيقات الحيوية.</p>
+        </div>
+      </div>
+      <div class="fw-feat">
+        <span class="fw-feat-icon">🕵️</span>
+        <div>
+          <div class="fw-feat-title" data-i18n="fw_f4t">مراقبة الشبكة وتسجيل الأحداث</div>
+          <p class="fw-feat-desc" data-i18n="fw_f4d">لوحة مراقبة لحظية وسجلات أحداث تفصيلية وتنبيهات فورية عند أي تهديد.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= 4. NETWORKING ========= -->
+<section id="net" class="section alt-bg reveal">
+  <div class="sec-head">
+    <span class="sec-tag">// 04 · NETWORKING</span>
+    <h2 class="sec-title" data-i18n="net_title">الشبكات <span>والبنية التحتية</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="net-grid">
+    <div class="net-card">
+      <div class="net-icon">🔀</div>
+      <span class="net-en">SWITCHING</span>
+      <div class="net-title" data-i18n="net_c1t">السويتشات المُدارة</div>
+      <p class="net-desc" data-i18n="net_c1d">تهيئة سويتشات Cisco وHuawei وTP-Link مع VLAN وSpanning Tree وPort Security وQoS.</p>
+    </div>
+    <div class="net-card">
+      <div class="net-icon">🛣️</div>
+      <span class="net-en">ROUTING</span>
+      <div class="net-title" data-i18n="net_c2t">التوجيه والبروتوكولات</div>
+      <p class="net-desc" data-i18n="net_c2d">إعداد بروتوكولات OSPF وBGP وEIGRP وStatic Routing للشبكات المعقدة متعددة الطبقات.</p>
+    </div>
+    <div class="net-card">
+      <div class="net-icon">📶</div>
+      <span class="net-en">WIRELESS</span>
+      <div class="net-title" data-i18n="net_c3t">الشبكات اللاسلكية</div>
+      <p class="net-desc" data-i18n="net_c3d">تصميم تغطية WiFi شاملة بنقاط UniFi وCisco وAruba مع Controller مركزي.</p>
+    </div>
+    <div class="net-card">
+      <div class="net-icon">🏗️</div>
+      <span class="net-en">DESIGN</span>
+      <div class="net-title" data-i18n="net_c4t">تصميم الشبكات</div>
+      <p class="net-desc" data-i18n="net_c4d">رسم مخططات الشبكة وتصميم البنية التحتية وتوثيق الأنظمة وفق أفضل الممارسات.</p>
+    </div>
+    <div class="net-card">
+      <div class="net-icon">☁️</div>
+      <span class="net-en">SD-WAN</span>
+      <div class="net-title" data-i18n="net_c5t">SD-WAN وربط الفروع</div>
+      <p class="net-desc" data-i18n="net_c5d">ربط فروع الشركات عبر SD-WAN لتحسين الأداء وتوفير خطوط بديلة تلقائية.</p>
+    </div>
+    <div class="net-card">
+      <div class="net-icon">📡</div>
+      <span class="net-en">PTP / PTMP</span>
+      <div class="net-title" data-i18n="net_c6t">روابط UniFi & PTP</div>
+      <p class="net-desc" data-i18n="net_c6d">تنفيذ روابط لاسلكية من نقطة إلى نقطة لمسافات طويلة بسرعات عالية وزمن استجابة منخفض.</p>
+    </div>
+    <div class="net-card">
+      <div class="net-icon">🖥️</div>
+      <span class="net-en">SERVERS</span>
+      <div class="net-title" data-i18n="net_c7t">الخوادم والـ Domain</div>
+      <p class="net-desc" data-i18n="net_c7d">تركيب وتهيئة خوادم Windows/Linux، Active Directory، DNS، DHCP وHyper-V/VMware.</p>
+    </div>
+    <div class="net-card">
+      <div class="net-icon">🔍</div>
+      <span class="net-en">MONITORING</span>
+      <div class="net-title" data-i18n="net_c8t">مراقبة الشبكة</div>
+      <p class="net-desc" data-i18n="net_c8d">أدوات مراقبة لحظية PRTG وZabbix وSolarWinds لرصد الأداء والتنبيه المبكر عن الأعطال.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========= 5. CABLING ========= -->
+<section id="cable" class="section reveal">
+  <div class="sec-head">
+    <span class="sec-tag">// 05 · STRUCTURED CABLING</span>
+    <h2 class="sec-title" data-i18n="cable_title">التمديدات <span>المنظمة</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="cable-layout">
+    <div class="cable-types">
+      <div class="cable-item">
+        <div class="cable-stripe" style="background:linear-gradient(180deg,#ffaa00,#ff6600)"></div>
+        <div class="cable-info">
+          <div class="cable-name">Cat5e UTP/STP</div>
+          <div class="cable-spec">100MHz · 1Gbps · EIA/TIA-568</div>
+          <p class="cable-desc" data-i18n="cable_c5e">مناسب للشبكات المنزلية والمكتبية الصغيرة حتى 100 متر.</p>
+        </div>
+      </div>
+      <div class="cable-item">
+        <div class="cable-stripe" style="background:linear-gradient(180deg,#00ccff,#0055ff)"></div>
+        <div class="cable-info">
+          <div class="cable-name">Cat6 / Cat6A</div>
+          <div class="cable-spec">250MHz · 10Gbps · IEEE 802.3an</div>
+          <p class="cable-desc" data-i18n="cable_c6">المعيار المُوصى به للمنشآت التجارية والمشاريع الكبيرة.</p>
+        </div>
+      </div>
+      <div class="cable-item">
+        <div class="cable-stripe" style="background:linear-gradient(180deg,#ff6600,#cc0000)"></div>
+        <div class="cable-info">
+          <div class="cable-name">Fiber Optic OM3/OM4</div>
+          <div class="cable-spec">Multimode · 10-100Gbps</div>
+          <p class="cable-desc" data-i18n="cable_fiber">تمديد الألياف البصرية للمسافات الطويلة والسرعات الفائقة.</p>
+        </div>
+      </div>
+      <div class="cable-item">
+        <div class="cable-stripe" style="background:linear-gradient(180deg,#00ff88,#009944)"></div>
+        <div class="cable-info">
+          <div class="cable-name">Fiber Optic OS1/OS2</div>
+          <div class="cable-spec">Singlemode · 100Gbps+</div>
+          <p class="cable-desc" data-i18n="cable_os2">ألياف بصرية أحادية الوضع للمسافات الطويلة جداً بين المباني.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="cable-specs">
+        <div class="spec-row"><span class="spec-key" data-i18n="cbl_s1k">معيار التركيب</span><span class="spec-val">TIA-568 / ISO 11801</span></div>
+        <div class="spec-row"><span class="spec-key" data-i18n="cbl_s2k">غرف التوزيع</span><span class="spec-val">IDF / MDF Rooms</span></div>
+        <div class="spec-row"><span class="spec-key" data-i18n="cbl_s3k">لوحات التوصيل</span><span class="spec-val">Patch Panel 24/48 Port</span></div>
+        <div class="spec-row"><span class="spec-key" data-i18n="cbl_s4k">أقصى مسافة UTP</span><span class="spec-val">100m</span></div>
+        <div class="spec-row"><span class="spec-key" data-i18n="cbl_s5k">مسافة Fiber</span><span class="spec-val">2km – 80km</span></div>
+        <div class="spec-row"><span class="spec-key" data-i18n="cbl_s6k">اختبار الكابلات</span><span class="spec-val">Fluke / OTDR Testing</span></div>
+        <div class="spec-row"><span class="spec-key" data-i18n="cbl_s7k">تقنية التمديد</span><span class="spec-val">Conduit / Cable Tray</span></div>
+        <div class="spec-row"><span class="spec-key" data-i18n="cbl_s8k">التوثيق</span><span class="spec-val">As-Built Drawings</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= 6. PBX ========= -->
+<section id="pbx" class="section alt-bg reveal">
+  <div class="sec-head">
+    <span class="sec-tag">// 06 · IP & ANALOG PBX</span>
+    <h2 class="sec-title" data-i18n="pbx_title">مقسمات الهاتف <span>IP & Analog</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="pbx-grid">
+    <div class="pbx-diagram">
+      <p class="pbx-title-d">// PBX ARCHITECTURE</p>
+      <div class="pbx-nodes">
+        <div class="pbx-node"><span class="pbx-node-icon">🌐</span><span class="pbx-node-label">SIP TRUNK / PSTN</span><span class="pbx-node-status">CONNECTED</span></div>
+        <div class="pbx-connector"></div>
+        <div class="pbx-node" style="border-color:var(--accent);background:rgba(0,200,255,.04)">
+          <span class="pbx-node-icon">📟</span><span class="pbx-node-label" style="color:var(--accent)">IP PBX / ANALOG PBX</span>
+          <span class="pbx-node-status">ACTIVE</span>
+        </div>
+        <div class="pbx-connector"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+          <div class="pbx-node" style="flex-direction:column;text-align:center;padding:12px 8px">
+            <span class="pbx-node-icon">💻</span><span class="pbx-node-label" style="font-size:9px">SOFTPHONE</span>
+          </div>
+          <div class="pbx-node" style="flex-direction:column;text-align:center;padding:12px 8px">
+            <span class="pbx-node-icon">📞</span><span class="pbx-node-label" style="font-size:9px">IP PHONE</span>
+          </div>
+          <div class="pbx-node" style="flex-direction:column;text-align:center;padding:12px 8px">
+            <span class="pbx-node-icon">☎️</span><span class="pbx-node-label" style="font-size:9px">ANALOG</span>
+          </div>
+        </div>
+      </div>
+      <div class="tech-chips" style="margin-top:20px">
+        <span class="chip">Asterisk</span><span class="chip">3CX</span>
+        <span class="chip">FreePBX</span><span class="chip">Yealink</span>
+        <span class="chip">Cisco CME</span><span class="chip">Grandstream</span>
+      </div>
+    </div>
+    <div class="pbx-features">
+      <div class="pbx-feat"><span class="pbx-feat-icon">🔄</span><div><div class="pbx-feat-name" data-i18n="pbx_f1n">ربط الفروع</div><p class="pbx-feat-desc" data-i18n="pbx_f1d">توصيل فروع الشركات ببعضها عبر SIP Trunk وVoIP بتكلفة صفرية.</p></div></div>
+      <div class="pbx-feat"><span class="pbx-feat-icon">📋</span><div><div class="pbx-feat-name" data-i18n="pbx_f2n">نظام IVR والرد الآلي</div><p class="pbx-feat-desc" data-i18n="pbx_f2d">قوائم صوتية تفاعلية وتحويل المكالمات حسب الإدارة والتوقيت.</p></div></div>
+      <div class="pbx-feat"><span class="pbx-feat-icon">📊</span><div><div class="pbx-feat-name" data-i18n="pbx_f3n">تسجيل المكالمات والتقارير</div><p class="pbx-feat-desc" data-i18n="pbx_f3d">تسجيل كامل للمكالمات وتقارير تفصيلية للمكالمات الواردة والصادرة.</p></div></div>
+      <div class="pbx-feat"><span class="pbx-feat-icon">🎧</span><div><div class="pbx-feat-name" data-i18n="pbx_f4n">Call Center Integration</div><p class="pbx-feat-desc" data-i18n="pbx_f4d">تكامل مع برمجيات مراكز الاتصال وأنظمة CRM للشركات الكبيرة.</p></div></div>
+      <div class="pbx-feat"><span class="pbx-feat-icon">📱</span><div><div class="pbx-feat-name" data-i18n="pbx_f5n">تطبيق الهاتف المحمول</div><p class="pbx-feat-desc" data-i18n="pbx_f5d">ربط الموظفين عبر Softphone على الهاتف المحمول من أي مكان.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= 7. PASSWORD ========= -->
+<section id="pw" class="section reveal">
+  <div class="sec-head">
+    <span class="sec-tag">// 07 · PASSWORD RECOVERY</span>
+    <h2 class="sec-title" data-i18n="pw_title">استعادة <span>كلمات المرور</span></h2>
+    <div class="sec-line"></div>
+    <p style="margin-top:12px;font-size:14px;color:var(--text-dim)" data-i18n="pw_sub">خدمة احترافية وآمنة لاستعادة الوصول إلى الأجهزة الشبكية وكاميرات المراقبة</p>
+  </div>
+  <div class="pw-grid">
+    <div class="pw-card">
+      <div class="pw-glow"></div>
+      <span class="pw-icon">🔧</span>
+      <div class="pw-brand">CISCO</div>
+      <div class="pw-title" data-i18n="pw_c1t">Cisco Routers & Switches</div>
+      <p class="pw-desc" data-i18n="pw_c1d">استعادة كلمة مرور أجهزة Cisco عبر Password Recovery Mode دون فقدان الإعدادات.</p>
+      <div class="pw-warning" data-i18n="pw_warn">للاستخدام المشروع فقط ✓</div>
+    </div>
+    <div class="pw-card">
+      <div class="pw-glow"></div>
+      <span class="pw-icon">🔧</span>
+      <div class="pw-brand">JUNIPER</div>
+      <div class="pw-title" data-i18n="pw_c2t">Juniper Routers & Firewalls</div>
+      <p class="pw-desc" data-i18n="pw_c2d">إعادة ضبط كلمة مرور Root على أجهزة Juniper SRX وEX وMX بطريقة آمنة.</p>
+      <div class="pw-warning" data-i18n="pw_warn">للاستخدام المشروع فقط ✓</div>
+    </div>
+    <div class="pw-card">
+      <div class="pw-glow"></div>
+      <span class="pw-icon">📷</span>
+      <div class="pw-brand">CCTV</div>
+      <div class="pw-title" data-i18n="pw_c3t">كاميرات المراقبة DVR/NVR</div>
+      <p class="pw-desc" data-i18n="pw_c3d">استعادة كلمات مرور أنظمة Hikvision وDahua وXiongmai وغيرها من خلال طرق متخصصة.</p>
+      <div class="pw-warning" data-i18n="pw_warn">للاستخدام المشروع فقط ✓</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= PORTFOLIO ========= -->
+<section id="portfolio" class="section reveal">
+  <div class="sec-head">
+    <span class="sec-tag">// PORTFOLIO</span>
+    <h2 class="sec-title">معرض <span>الأعمال</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item" onclick="openLightbox('🏢','مجمع تجاري – جدة','CCTV 64 كاميرا + Networking + Access Control')">
+      <div class="gallery-thumb" style="background:linear-gradient(135deg,#0c1a2b,#0f3055);font-size:72px">🏢</div>
+      <div class="gallery-overlay">
+        <span class="gallery-cat">CCTV + NETWORK</span>
+        <div class="gallery-name">مجمع تجاري – جدة</div>
+        <div class="gallery-loc">64 كاميرا · 3 طوابق</div>
+      </div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox('🏥','مستشفى خاص – مكة','نظام PBX + CCTV + Access Control')">
+      <div class="gallery-thumb" style="background:linear-gradient(135deg,#0a1f10,#0c3020)">🏥</div>
+      <div class="gallery-overlay">
+        <span class="gallery-cat">HOSPITAL</span>
+        <div class="gallery-name">مستشفى خاص – مكة</div>
+        <div class="gallery-loc">PBX 120 داخلي</div>
+      </div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox('🏭','مصنع صناعي – الرياض','Firewall + Networking + Cabling')">
+      <div class="gallery-thumb" style="background:linear-gradient(135deg,#1f0a00,#3a1500)">🏭</div>
+      <div class="gallery-overlay">
+        <span class="gallery-cat">INDUSTRIAL</span>
+        <div class="gallery-name">مصنع صناعي – الرياض</div>
+        <div class="gallery-loc">FortiGate UTM</div>
+      </div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox('🏨','فندق 5 نجوم','CCTV + Access Control + IPTV + PBX')">
+      <div class="gallery-thumb" style="background:linear-gradient(135deg,#1a1400,#332800)">🏨</div>
+      <div class="gallery-overlay">
+        <span class="gallery-cat">HOSPITALITY</span>
+        <div class="gallery-name">فندق 5 نجوم</div>
+        <div class="gallery-loc">120 غرفة · جدة</div>
+      </div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox('🏫','مجمع تعليمي','Networking + WiFi UniFi + CCTV')">
+      <div class="gallery-thumb" style="background:linear-gradient(135deg,#00101a,#001f30)">🏫</div>
+      <div class="gallery-overlay">
+        <span class="gallery-cat">EDUCATION</span>
+        <div class="gallery-name">مجمع تعليمي</div>
+        <div class="gallery-loc">32 Access Point</div>
+      </div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox('🏦','بنك تجاري','Firewall + SD-WAN + Cabling منظمة')">
+      <div class="gallery-thumb" style="background:linear-gradient(135deg,#0d001a,#1a0033)">🏦</div>
+      <div class="gallery-overlay">
+        <span class="gallery-cat">BANKING</span>
+        <div class="gallery-name">بنك تجاري</div>
+        <div class="gallery-loc">5 فروع مربوطة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= CERTIFICATIONS ========= -->
+<section id="certifications" class="section alt-bg reveal">
+  <div class="sec-head">
+    <span class="sec-tag">// CERTIFICATIONS & EXPERTISE</span>
+    <h2 class="sec-title">الشهادات <span>والاعتمادات</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <span class="cert-logo">🔵</span>
+      <div class="cert-vendor">CISCO</div>
+      <div class="cert-name">CCNA — Cisco Certified Network Associate</div>
+      <span class="cert-badge verified">✓ VERIFIED</span>
+      <div class="cert-year">Routing & Switching · Security</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-logo">🟠</span>
+      <div class="cert-vendor">FORTINET</div>
+      <div class="cert-name">NSE 4 — Network Security Professional</div>
+      <span class="cert-badge verified">✓ VERIFIED</span>
+      <div class="cert-year">FortiGate · UTM · NGFW</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-logo">🟢</span>
+      <div class="cert-vendor">UBIQUITI</div>
+      <div class="cert-name">UBWA — UniFi Wireless Admin</div>
+      <span class="cert-badge verified">✓ VERIFIED</span>
+      <div class="cert-year">UniFi · airMax · PTP</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-logo">🔴</span>
+      <div class="cert-vendor">HIKVISION</div>
+      <div class="cert-name">HCSA — Hikvision Security Associate</div>
+      <span class="cert-badge verified">✓ VERIFIED</span>
+      <div class="cert-year">IP CCTV · NVR · Analytics</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-logo">🟤</span>
+      <div class="cert-vendor">JUNIPER</div>
+      <div class="cert-name">JNCIA — Juniper Networks Certified Associate</div>
+      <span class="cert-badge exp">◈ EXPERIENCE</span>
+      <div class="cert-year">SRX · EX Series · Junos OS</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-logo">⚫</span>
+      <div class="cert-vendor">MICROSOFT</div>
+      <div class="cert-name">MCP — Windows Server Infrastructure</div>
+      <span class="cert-badge verified">✓ VERIFIED</span>
+      <div class="cert-year">AD · DNS · DHCP · Hyper-V</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-logo">🔷</span>
+      <div class="cert-vendor">3CX</div>
+      <div class="cert-name">3CX Certified Engineer — IP PBX</div>
+      <span class="cert-badge verified">✓ VERIFIED</span>
+      <div class="cert-year">VoIP · SIP Trunk · Call Center</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-logo">🟡</span>
+      <div class="cert-vendor">COMPTIA</div>
+      <div class="cert-name">Network+ — IT Infrastructure</div>
+      <span class="cert-badge verified">✓ VERIFIED</span>
+      <div class="cert-year">Networking · Security · Cabling</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= SERVICE REQUEST ========= -->
+<section id="calculator" class="section reveal">
+  <div class="sec-head">
+    <span class="sec-tag">// SERVICE REQUEST</span>
+    <h2 class="sec-title">اختر <span>خدماتك</span></h2>
+    <div class="sec-line"></div>
+    <p style="margin-top:12px;font-size:14px;color:var(--text-dim)">حدّد الخدمات التي تحتاجها وأرسلها مباشرة — سأتواصل معك لتحديد التفاصيل والسعر</p>
+  </div>
+
+  <div class="req-layout">
+
+    <!-- ── SERVICES GRID ── -->
+    <div>
+      <div class="req-services" id="reqServices">
+
+        <div class="req-svc" data-id="cctv_ip" data-name="كاميرات مراقبة IP" data-icon="📷" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">📷</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">كاميرات مراقبة IP</div>
+            <div class="req-svc-desc">Hikvision · Dahua · Uniview · 4K NVR</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="cctv_analog" data-name="كاميرات مراقبة أنالوج" data-icon="🎥" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">🎥</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">كاميرات مراقبة Analog</div>
+            <div class="req-svc-desc">DVR · AHD · TVI · CVI Systems</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="access" data-name="أنظمة التحكم في الدخول" data-icon="🔐" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">🔐</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">Access Control</div>
+            <div class="req-svc-desc">RFID · بيومتري · أقفال ذكية · بوابات</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="firewall" data-name="Firewall وأمن الشبكات" data-icon="🔥" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">🔥</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">Firewall & Network Security</div>
+            <div class="req-svc-desc">FortiGate · pfSense · Cisco ASA · VPN</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="switching" data-name="الشبكات والسويتشات" data-icon="🔀" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">🔀</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">Networking & Switching</div>
+            <div class="req-svc-desc">Cisco · Huawei · VLAN · Routing · QoS</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="wifi" data-name="شبكات WiFi وUniFi" data-icon="📶" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">📶</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">WiFi & UniFi</div>
+            <div class="req-svc-desc">UniFi · Aruba · Cisco · Controller</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="ptp" data-name="روابط PTP اللاسلكية" data-icon="📡" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">📡</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">PTP / PTMP Links</div>
+            <div class="req-svc-desc">Ubiquiti airMax · روابط بعيدة المدى</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="cabling" data-name="التمديدات والكابلات المنظمة" data-icon="🔌" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">🔌</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">Structured Cabling</div>
+            <div class="req-svc-desc">Cat6 · Fiber Optic · Patch Panel · Tray</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="pbx_ip" data-name="مقسم هاتف IP PBX" data-icon="💻" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">💻</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">IP PBX</div>
+            <div class="req-svc-desc">Asterisk · 3CX · FreePBX · SIP Trunk</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="pbx_analog" data-name="مقسم هاتف أنالوج" data-icon="☎️" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">☎️</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">Analog PBX</div>
+            <div class="req-svc-desc">Panasonic · NEC · Grandstream</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="callcenter" data-name="مركز الاتصال Call Center" data-icon="🎧" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">🎧</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">Call Center</div>
+            <div class="req-svc-desc">IVR · ACD · تسجيل · CRM Integration</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="intercom_ip" data-name="إنتركم IP" data-icon="🔔" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">🔔</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">IP Intercom</div>
+            <div class="req-svc-desc">SIP Video Door · 2Wire IP System</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="intercom_analog" data-name="إنتركم أنالوج" data-icon="📟" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">📟</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">Analog Intercom</div>
+            <div class="req-svc-desc">بواب مرئي · نظام 2 سلك تقليدي</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="smart_lock" data-name="أقفال ذكية Smart Locks" data-icon="🗝️" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">🗝️</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">Smart Locks</div>
+            <div class="req-svc-desc">RFID · PIN · بصمة · تطبيق موبايل</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="server" data-name="إعداد الخوادم Servers" data-icon="🖥️" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">🖥️</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">Servers</div>
+            <div class="req-svc-desc">Windows Server · Linux · VMware · AD</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="sdwan" data-name="SD-WAN وربط الفروع" data-icon="🏗️" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">🏗️</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">SD-WAN & Branches</div>
+            <div class="req-svc-desc">ربط الفروع · خطوط بديلة · تحسين الأداء</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="pwrecovery" data-name="استعادة كلمات المرور" data-icon="🔓" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">🔓</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">Password Recovery</div>
+            <div class="req-svc-desc">Cisco · Juniper · CCTV DVR/NVR</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="website" data-name="إنشاء موقع إلكتروني" data-icon="🌐" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">🌐</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">Website Development</div>
+            <div class="req-svc-desc">موقع احترافي · متجاوب · SEO</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="maintenance" data-name="صيانة دورية وعقود" data-icon="🛠️" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">🛠️</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">Maintenance & AMC</div>
+            <div class="req-svc-desc">عقود صيانة سنوية · دعم فني دوري</div>
+          </div>
+        </div>
+
+        <div class="req-svc" data-id="consultation" data-name="استشارة تقنية" data-icon="💡" onclick="toggleSvc(this)">
+          <span class="req-tick">✓</span>
+          <span class="req-svc-icon">💡</span>
+          <div class="req-svc-body">
+            <div class="req-svc-name">Technical Consultation</div>
+            <div class="req-svc-desc">تصميم الشبكة · مراجعة البنية التحتية</div>
+          </div>
+        </div>
+
+      </div><!-- end req-services -->
+
+      <!-- Client info -->
+      <div style="background:var(--panel);border:1px solid var(--border);padding:24px;margin-top:4px">
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:3px;margin-bottom:16px">// بيانات التواصل</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="form-group">
+            <label class="form-label">// الاسم</label>
+            <input class="form-ctrl" id="req_name" type="text" placeholder="اسمك الكريم">
+          </div>
+          <div class="form-group">
+            <label class="form-label">// رقم الجوال</label>
+            <input class="form-ctrl" id="req_phone" type="tel" placeholder="05XXXXXXXX">
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:12px">
+          <label class="form-label">// ملاحظات إضافية (اختياري)</label>
+          <input class="form-ctrl" id="req_notes" type="text" placeholder="موقع المشروع، الكميات، أي تفاصيل...">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SUMMARY PANEL ── -->
+    <div class="req-panel">
+      <div class="req-panel-title">// ملخص طلبك</div>
+
+      <div class="req-count" id="reqCount">0</div>
+      <div class="req-count-label">خدمة محددة</div>
+
+      <div class="req-selected-list" id="reqList">
+        <div class="req-empty">اختر خدمة واحدة أو أكثر ←</div>
+      </div>
+
+      <div class="req-divider"></div>
+
+      <button class="req-send" id="reqSendBtn" onclick="sendReqToWA()" disabled>
+        📲 &nbsp; أرسل طلبي على واتساب
+      </button>
+      <div class="req-note">سيتم التواصل معك لتحديد السعر والتفاصيل</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========= CONTACT ========= -->
+<section id="contact" class="section alt-bg reveal">
+  <div class="sec-head">
+    <span class="sec-tag">// CONTACT</span>
+    <h2 class="sec-title" data-i18n="ct_title">تواصل <span>معي</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="contact-layout">
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="cc-icon">📱</div>
+        <div><div class="cc-label" data-i18n="ct_phone_lbl">PHONE / هاتف</div><div class="cc-value ltr">+966 592 973 183</div></div>
+      </div>
+      <div class="contact-card">
+        <div class="cc-icon">💬</div>
+        <div><div class="cc-label">WHATSAPP</div><div class="cc-value ltr">+966 592 973 183</div></div>
+      </div>
+      <div class="contact-card">
+        <div class="cc-icon">📍</div>
+        <div><div class="cc-label" data-i18n="ct_loc_lbl">LOCATION / الموقع</div><div class="cc-value" data-i18n="ct_loc_val">المملكة العربية السعودية</div></div>
+      </div>
+      <div class="contact-card">
+        <div class="cc-icon">🕐</div>
+        <div><div class="cc-label" data-i18n="ct_avail_lbl">AVAILABILITY</div><div class="cc-value" data-i18n="ct_avail_val">السبت – الخميس · 8ص–8م</div></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" data-i18n="cf_name">// الاسم</label>
+          <input class="form-ctrl" id="cf_name" type="text">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="cf_phone">// الجوال</label>
+          <input class="form-ctrl" id="cf_phone" type="tel">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="cf_service">// الخدمة المطلوبة</label>
+        <input class="form-ctrl" id="cf_service" type="text">
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="cf_msg">// تفاصيل الطلب</label>
+        <textarea class="form-ctrl" id="cf_msg"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()" data-i18n="cf_submit">إرسال الطلب // SEND</button>
+      <div class="form-ok" id="formOk" data-i18n="cf_ok">✓ تم الإرسال — سأتواصل معك قريباً!</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span data-i18n="footer_name">وهاج هزازي</span> — <span data-i18n="footer_rights">جميع الحقوق محفوظة</span></p>
+  <p>WAHAJ HAZZAZI · <span>KSA</span> · <span>+966 592 973 183</span></p>
+</footer>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+/* ===== TRANSLATIONS ===== */
+const T = {
+ar:{
+  nav_cctv:"كاميرات",nav_access:"أكسس",nav_fw:"فايروول",nav_net:"شبكات",nav_cable:"كابلات",nav_pbx:"PBX",nav_pw:"كلمات المرور",nav_contact:"تواصل",
+  hero_badge:"مهندس شبكات وأمن تقني",hero_desc:"خبرة شاملة في تصميم وتنفيذ البنية التحتية التقنية — أنظمة المراقبة، الشبكات، الفايروول، مراكز الاتصال، والخوادم.",
+  hero_btn1:"استعرض الخدمات",hero_btn2:"تواصل معي",
+  stat1:"سنوات خبرة",stat2:"مشروع منجز",stat3:"تخصصات تقنية",stat4:"لغات مدعومة",stat5:"دعم فني",
+  cctv_title:"كاميرات المراقبة",cctv_desc:"تصميم وتركيب وبرمجة أنظمة المراقبة الأنالوج والـ IP للمنشآت التجارية والسكنية والصناعية.",
+  cctv_f1:"كاميرات IP عالية الدقة حتى 4K مع Night Vision",cctv_f2:"أنظمة DVR/NVR مع تخزين سحابي ومحلي",cctv_f3:"كاميرات PTZ للتحكم الكامل والتتبع الذكي",cctv_f4:"ربط الكاميرات عن بعد عبر التطبيق والمتصفح",cctv_f5:"تمديد كابلات CoAx وUTP وFiber وتركيب الحوامل",
+  ac_title:"التحكم في الدخول",ac_c1t:"الأقفال الذكية",ac_c1d:"تركيب وبرمجة أقفال ذكية بتقنية RFID والبطاقات والبصمة ورمز PIN وتطبيق الهاتف.",
+  ac_c2t:"بصمة العين والوجه",ac_c2d:"أنظمة تعرف بيومترية متقدمة — بصمة الإصبع، الوجه، قزحية العين لأعلى مستويات الأمان.",
+  ac_c3t:"بوابات التحكم",ac_c3d:"تركيب بوابات Turnstile وFlap Barrier للمداخل مع ربطها بأنظمة الحضور والانصراف.",
+  ac_c4t:"إدارة مركزية",ac_c4d:"برمجيات إدارة مركزية لصلاحيات المستخدمين وسجلات الدخول والتقارير اللحظية.",
+  ac_c5t:"ربط نظام الإنذار",ac_c5d:"تكامل مع أنظمة الإنذار والحريق وكاميرات المراقبة لنظام أمني متكامل.",
+  ac_c6t:"التحكم عن بعد",ac_c6d:"فتح وقفل الأبواب وإدارة الصلاحيات عن بعد عبر التطبيق في أي وقت.",
+  fw_title:"الفايروول وأمن الشبكات",fw_f1t:"UTM & Next-Gen Firewall",fw_f1d:"تهيئة جدران الحماية المتقدمة مع IPS/IDS وفلترة المحتوى والحماية من التهديدات.",
+  fw_f2t:"VPN Site-to-Site & Remote",fw_f2d:"إعداد VPN لربط الفروع بشكل آمن والوصول عن بعد عبر IPSec وSSL وWireGuard.",
+  fw_f3t:"QoS وإدارة النطاق الترددي",fw_f3d:"تحديد أولويات حركة البيانات وضمان جودة الخدمة للتطبيقات الحيوية.",
+  fw_f4t:"مراقبة الشبكة وتسجيل الأحداث",fw_f4d:"لوحة مراقبة لحظية وسجلات أحداث تفصيلية وتنبيهات فورية عند أي تهديد.",
+  net_title:"الشبكات والبنية التحتية",net_c1t:"السويتشات المُدارة",net_c1d:"تهيئة سويتشات Cisco وHuawei وTP-Link مع VLAN وSpanning Tree وPort Security.",
+  net_c2t:"التوجيه والبروتوكولات",net_c2d:"إعداد OSPF وBGP وEIGRP وStatic Routing للشبكات المعقدة متعددة الطبقات.",
+  net_c3t:"الشبكات اللاسلكية",net_c3d:"تصميم تغطية WiFi شاملة بنقاط UniFi وCisco وAruba مع Controller مركزي.",
+  net_c4t:"تصميم الشبكات",net_c4d:"رسم مخططات الشبكة وتصميم البنية التحتية وتوثيق الأنظمة وفق أفضل الممارسات.",
+  net_c5t:"SD-WAN وربط الفروع",net_c5d:"ربط فروع الشركات عبر SD-WAN لتحسين الأداء وتوفير خطوط بديلة تلقائية.",
+  net_c6t:"روابط UniFi & PTP",net_c6d:"تنفيذ روابط لاسلكية من نقطة إلى نقطة لمسافات طويلة بسرعات عالية.",
+  net_c7t:"الخوادم والـ Domain",net_c7d:"تركيب وتهيئة خوادم Windows/Linux، Active Directory، DNS، DHCP.",
+  net_c8t:"مراقبة الشبكة",net_c8d:"أدوات PRTG وZabbix وSolarWinds لرصد الأداء والتنبيه المبكر عن الأعطال.",
+  cable_title:"التمديدات المنظمة",cable_c5e:"مناسب للشبكات المنزلية والمكتبية الصغيرة حتى 100 متر.",cable_c6:"المعيار المُوصى به للمنشآت التجارية والمشاريع الكبيرة.",cable_fiber:"تمديد الألياف البصرية للمسافات الطويلة والسرعات الفائقة.",cable_os2:"ألياف بصرية أحادية الوضع للمسافات الطويلة جداً بين المباني.",
+  cbl_s1k:"معيار التركيب",cbl_s2k:"غرف التوزيع",cbl_s3k:"لوحات التوصيل",cbl_s4k:"أقصى مسافة UTP",cbl_s5k:"مسافة Fiber",cbl_s6k:"اختبار الكابلات",cbl_s7k:"تقنية التمديد",cbl_s8k:"التوثيق",
+  pbx_title:"مقسمات الهاتف IP & Analog",pbx_f1n:"ربط الفروع",pbx_f1d:"توصيل فروع الشركات ببعضها عبر SIP Trunk وVoIP بتكلفة صفرية.",pbx_f2n:"نظام IVR والرد الآلي",pbx_f2d:"قوائم صوتية تفاعلية وتحويل المكالمات حسب الإدارة والتوقيت.",pbx_f3n:"تسجيل المكالمات والتقارير",pbx_f3d:"تسجيل كامل للمكالمات وتقارير تفصيلية للمكالمات الواردة والصادرة.",pbx_f4n:"Call Center Integration",pbx_f4d:"تكامل مع برمجيات مراكز الاتصال وأنظمة CRM للشركات الكبيرة.",pbx_f5n:"تطبيق الهاتف المحمول",pbx_f5d:"ربط الموظفين عبر Softphone على الهاتف المحمول من أي مكان.",
+  pw_title:"استعادة كلمات المرور",pw_sub:"خدمة احترافية وآمنة لاستعادة الوصول إلى الأجهزة الشبكية وكاميرات المراقبة",
+  pw_c1t:"Cisco Routers & Switches",pw_c1d:"استعادة كلمة مرور أجهزة Cisco عبر Password Recovery Mode دون فقدان الإعدادات.",pw_c2t:"Juniper Routers & Firewalls",pw_c2d:"إعادة ضبط كلمة مرور Root على أجهزة Juniper SRX وEX وMX بطريقة آمنة.",pw_c3t:"كاميرات المراقبة DVR/NVR",pw_c3d:"استعادة كلمات مرور أنظمة Hikvision وDahua وXiongmai وغيرها من خلال طرق متخصصة.",pw_warn:"للاستخدام المشروع فقط ✓",
+  ct_title:"تواصل معي",ct_phone_lbl:"PHONE / هاتف",ct_loc_lbl:"LOCATION / الموقع",ct_loc_val:"المملكة العربية السعودية",ct_avail_lbl:"AVAILABILITY",ct_avail_val:"السبت – الخميس · 8ص–8م",
+  cf_name:"// الاسم",cf_phone:"// الجوال",cf_service:"// الخدمة المطلوبة",cf_msg:"// تفاصيل الطلب",cf_submit:"إرسال الطلب // SEND",cf_ok:"✓ تم الإرسال — سأتواصل معك قريباً!",
+  footer_name:"وهاج هزازي",footer_rights:"جميع الحقوق محفوظة"
+},
+
+en:{
+  nav_cctv:"CCTV",nav_access:"Access",nav_fw:"Firewall",nav_net:"Network",nav_cable:"Cabling",nav_pbx:"PBX",nav_pw:"Passwords",nav_contact:"Contact",
+  hero_badge:"Network & Security Engineer",hero_desc:"Comprehensive expertise in designing and implementing technical infrastructure — CCTV, networking, firewalls, call centers, and servers.",
+  hero_btn1:"View Services",hero_btn2:"Contact Me",
+  stat1:"Years Experience",stat2:"Projects Done",stat3:"Specializations",stat4:"Languages",stat5:"24/7 Support",
+  cctv_title:"CCTV Surveillance",cctv_desc:"Design, installation and configuration of analog & IP surveillance systems for commercial, residential and industrial facilities.",
+  cctv_f1:"High-resolution IP cameras up to 4K with Night Vision",cctv_f2:"DVR/NVR systems with cloud and local storage",cctv_f3:"PTZ cameras for full control and smart tracking",cctv_f4:"Remote camera access via mobile app and browser",cctv_f5:"CoAx, UTP, and Fiber cable runs with bracket installation",
+  ac_title:"Access Control",ac_c1t:"Smart Locks",ac_c1d:"Installation and programming of smart locks with RFID, cards, fingerprint, PIN, and mobile app.",
+  ac_c2t:"Biometric (Face & Iris)",ac_c2d:"Advanced biometric recognition — fingerprint, face recognition, iris scanning for maximum security.",
+  ac_c3t:"Access Gates",ac_c3d:"Turnstile and Flap Barrier installation integrated with attendance management systems.",
+  ac_c4t:"Centralized Management",ac_c4d:"Central management software for user permissions, access logs, and real-time reports.",
+  ac_c5t:"Alarm System Integration",ac_c5d:"Integration with alarm, fire, and CCTV systems for a complete integrated security solution.",
+  ac_c6t:"Remote Control",ac_c6d:"Lock/unlock doors and manage permissions remotely via app anytime, anywhere.",
+  fw_title:"Firewall & Network Security",fw_f1t:"UTM & Next-Gen Firewall",fw_f1d:"Advanced firewall configuration with IPS/IDS, content filtering, and advanced threat protection.",
+  fw_f2t:"VPN Site-to-Site & Remote",fw_f2d:"VPN setup for secure branch connectivity and remote access via IPSec, SSL, and WireGuard.",
+  fw_f3t:"QoS & Bandwidth Management",fw_f3d:"Traffic prioritization and service quality assurance for critical applications.",
+  fw_f4t:"Network Monitoring & Logging",fw_f4d:"Real-time monitoring dashboard, detailed event logs, and instant threat alerts.",
+  net_title:"Networking & Infrastructure",net_c1t:"Managed Switches",net_c1d:"Configure Cisco, Huawei, TP-Link switches with VLAN, Spanning Tree, Port Security, and QoS.",
+  net_c2t:"Routing & Protocols",net_c2d:"Setup OSPF, BGP, EIGRP, and Static Routing for complex multi-layer networks.",
+  net_c3t:"Wireless Networks",net_c3d:"Comprehensive WiFi coverage design with UniFi, Cisco, Aruba and centralized Controller.",
+  net_c4t:"Network Design",net_c4d:"Network diagrams, infrastructure design, and system documentation per best practices.",
+  net_c5t:"SD-WAN & Branch Connectivity",net_c5d:"Connect company branches via SD-WAN for performance optimization and automatic failover.",
+  net_c6t:"UniFi & PTP Links",net_c6d:"Wireless point-to-point links for long distances with high speed and low latency.",
+  net_c7t:"Servers & Domain",net_c7d:"Install and configure Windows/Linux servers, Active Directory, DNS, DHCP, Hyper-V/VMware.",
+  net_c8t:"Network Monitoring",net_c8d:"PRTG, Zabbix, SolarWinds tools for performance monitoring and early fault detection.",
+  cable_title:"Structured Cabling",cable_c5e:"Suitable for home and small office networks up to 100m.",cable_c6:"The recommended standard for commercial premises and large projects.",cable_fiber:"Fiber optic installation for long distances and ultra-high speeds.",cable_os2:"Singlemode fiber for very long inter-building distances.",
+  cbl_s1k:"Install Standard",cbl_s2k:"Distribution Rooms",cbl_s3k:"Patch Panels",cbl_s4k:"Max UTP Distance",cbl_s5k:"Fiber Distance",cbl_s6k:"Cable Testing",cbl_s7k:"Routing Method",cbl_s8k:"Documentation",
+  pbx_title:"IP & Analog PBX",pbx_f1n:"Branch Connectivity",pbx_f1d:"Connect company branches via SIP Trunk and VoIP at zero cost.",pbx_f2n:"IVR & Auto-Attendant",pbx_f2d:"Interactive voice menus and call routing by department and time.",pbx_f3n:"Call Recording & Reports",pbx_f3d:"Full call recording and detailed inbound/outbound call reports.",pbx_f4n:"Call Center Integration",pbx_f4d:"Integration with call center software and CRM systems for large enterprises.",pbx_f5n:"Mobile Softphone",pbx_f5d:"Connect employees via Softphone on their mobile phones from anywhere.",
+  pw_title:"Password Recovery",pw_sub:"Professional and secure service for regaining access to network devices and CCTV systems",
+  pw_c1t:"Cisco Routers & Switches",pw_c1d:"Cisco password recovery via Password Recovery Mode without losing configurations.",pw_c2t:"Juniper Routers & Firewalls",pw_c2d:"Root password reset on Juniper SRX, EX, and MX devices securely.",pw_c3t:"CCTV DVR/NVR Systems",pw_c3d:"Password recovery for Hikvision, Dahua, Xiongmai and other systems using specialized methods.",pw_warn:"Authorized use only ✓",
+  ct_title:"Contact Me",ct_phone_lbl:"PHONE",ct_loc_lbl:"LOCATION",ct_loc_val:"Saudi Arabia",ct_avail_lbl:"AVAILABILITY",ct_avail_val:"Sat – Thu · 8AM–8PM",
+  cf_name:"// Name",cf_phone:"// Phone",cf_service:"// Service Required",cf_msg:"// Message Details",cf_submit:"SEND REQUEST",cf_ok:"✓ Sent — I'll contact you soon!",
+  footer_name:"Wahaj Hazzazi",footer_rights:"All Rights Reserved"
+},
+
+fr:{
+  nav_cctv:"CCTV",nav_access:"Accès",nav_fw:"Firewall",nav_net:"Réseau",nav_cable:"Câblage",nav_pbx:"PBX",nav_pw:"Mots de passe",nav_contact:"Contact",
+  hero_badge:"Ingénieur Réseaux & Sécurité",hero_desc:"Expertise complète en conception et mise en œuvre d'infrastructures techniques — CCTV, réseaux, pare-feu, centres d'appels et serveurs.",
+  hero_btn1:"Voir les services",hero_btn2:"Me contacter",
+  stat1:"Années d'expérience",stat2:"Projets réalisés",stat3:"Spécialisations",stat4:"Langues",stat5:"Support 24/7",
+  cctv_title:"Vidéosurveillance CCTV",cctv_desc:"Conception, installation et configuration de systèmes de surveillance analogiques et IP pour établissements commerciaux et résidentiels.",
+  cctv_f1:"Caméras IP haute résolution jusqu'à 4K avec vision nocturne",cctv_f2:"Systèmes DVR/NVR avec stockage cloud et local",cctv_f3:"Caméras PTZ pour contrôle total et suivi intelligent",cctv_f4:"Accès distant aux caméras via application mobile",cctv_f5:"Pose de câbles CoAx, UTP, Fiber et fixation des supports",
+  ac_title:"Contrôle d'accès",ac_c1t:"Serrures intelligentes",ac_c1d:"Installation et programmation de serrures intelligentes RFID, cartes, empreintes, PIN et app mobile.",
+  ac_c2t:"Biométrie visage & iris",ac_c2d:"Systèmes biométriques avancés — empreintes digitales, reconnaissance faciale et iris.",
+  ac_c3t:"Portiques de contrôle",ac_c3d:"Installation de tourniquets et barrières flap intégrés aux systèmes de présence.",
+  ac_c4t:"Gestion centralisée",ac_c4d:"Logiciels de gestion centralisée des droits d'accès, journaux et rapports en temps réel.",
+  ac_c5t:"Intégration alarme",ac_c5d:"Intégration avec alarmes, incendie et CCTV pour une sécurité complète.",
+  ac_c6t:"Contrôle à distance",ac_c6d:"Verrouiller/déverrouiller les portes et gérer les droits à distance via application.",
+  fw_title:"Pare-feu & Sécurité réseau",fw_f1t:"UTM & Pare-feu de nouvelle génération",fw_f1d:"Configuration de pare-feu avancés avec IPS/IDS, filtrage de contenu et protection contre les menaces.",
+  fw_f2t:"VPN Site-à-Site & Distant",fw_f2d:"Configuration VPN pour connecter les filiales et accès distant via IPSec, SSL, WireGuard.",
+  fw_f3t:"QoS & Gestion de bande passante",fw_f3d:"Priorisation du trafic et garantie de qualité de service pour les applications critiques.",
+  fw_f4t:"Surveillance & journalisation",fw_f4d:"Tableau de bord temps réel, journaux détaillés et alertes instantanées.",
+  net_title:"Réseaux & Infrastructure",net_c1t:"Commutateurs managés",net_c1d:"Config Cisco, Huawei, TP-Link avec VLAN, STP, Port Security et QoS.",net_c2t:"Routage & Protocoles",net_c2d:"OSPF, BGP, EIGRP et routage statique pour réseaux complexes multi-couches.",net_c3t:"Réseaux sans fil",net_c3d:"Couverture WiFi complète avec UniFi, Cisco, Aruba et contrôleur centralisé.",net_c4t:"Conception réseau",net_c4d:"Schémas réseau, conception d'infrastructure et documentation selon les meilleures pratiques.",net_c5t:"SD-WAN & Connexion filiales",net_c5d:"Connexion des filiales via SD-WAN pour optimiser les performances.",net_c6t:"Liens UniFi & PTP",net_c6d:"Liens sans fil point à point longue distance haute vitesse.",net_c7t:"Serveurs & Domaine",net_c7d:"Installation de serveurs Windows/Linux, AD, DNS, DHCP, Hyper-V/VMware.",net_c8t:"Supervision réseau",net_c8d:"Outils PRTG, Zabbix, SolarWinds pour surveillance et détection des pannes.",
+  cable_title:"Câblage structuré",cable_c5e:"Adapté aux réseaux domestiques et petits bureaux jusqu'à 100m.",cable_c6:"Norme recommandée pour locaux commerciaux et grands projets.",cable_fiber:"Fibre optique multimode pour longues distances et débits ultra-rapides.",cable_os2:"Fibre monomode pour très longues distances entre bâtiments.",
+  cbl_s1k:"Norme d'installation",cbl_s2k:"Locaux techniques",cbl_s3k:"Panneaux de brassage",cbl_s4k:"Distance max UTP",cbl_s5k:"Distance fibre",cbl_s6k:"Test câbles",cbl_s7k:"Méthode de pose",cbl_s8k:"Documentation",
+  pbx_title:"Autocommutateur IP & Analogique",pbx_f1n:"Connexion filiales",pbx_f1d:"Interconnexion des filiales via SIP Trunk et VoIP à coût zéro.",pbx_f2n:"SVI & Accueil automatique",pbx_f2d:"Menus vocaux interactifs et routage d'appels selon le département.",pbx_f3n:"Enregistrement & Rapports",pbx_f3d:"Enregistrement complet et rapports d'appels entrants/sortants détaillés.",pbx_f4n:"Intégration centre d'appels",pbx_f4d:"Intégration avec logiciels de centres d'appels et CRM.",pbx_f5n:"Softphone mobile",pbx_f5d:"Connexion des employés via Softphone sur téléphone mobile, partout.",
+  pw_title:"Récupération de mots de passe",pw_sub:"Service professionnel et sécurisé pour récupérer l'accès aux équipements réseau et CCTV",
+  pw_c1t:"Cisco Routeurs & Commutateurs",pw_c1d:"Récupération mot de passe Cisco via Password Recovery Mode sans perte de configuration.",pw_c2t:"Juniper Routeurs & Pare-feux",pw_c2d:"Réinitialisation mot de passe Root sur Juniper SRX, EX, MX de façon sécurisée.",pw_c3t:"Systèmes DVR/NVR CCTV",pw_c3d:"Récupération mots de passe Hikvision, Dahua, Xiongmai par méthodes spécialisées.",pw_warn:"Usage autorisé uniquement ✓",
+  ct_title:"Contactez-moi",ct_phone_lbl:"TÉLÉPHONE",ct_loc_lbl:"LOCALISATION",ct_loc_val:"Arabie Saoudite",ct_avail_lbl:"DISPONIBILITÉ",ct_avail_val:"Sam – Jeu · 8h–20h",
+  cf_name:"// Nom",cf_phone:"// Téléphone",cf_service:"// Service requis",cf_msg:"// Message",cf_submit:"ENVOYER",cf_ok:"✓ Envoyé — Je vous contacte bientôt !",
+  footer_name:"Wahaj Hazzazi",footer_rights:"Tous droits réservés"
+},
+
+es:{
+  nav_cctv:"CCTV",nav_access:"Acceso",nav_fw:"Firewall",nav_net:"Redes",nav_cable:"Cableado",nav_pbx:"PBX",nav_pw:"Contraseñas",nav_contact:"Contacto",
+  hero_badge:"Ingeniero de Redes y Seguridad",hero_desc:"Amplia experiencia en diseño e implementación de infraestructura técnica — CCTV, redes, firewalls, centros de llamadas y servidores.",
+  hero_btn1:"Ver Servicios",hero_btn2:"Contáctame",
+  stat1:"Años de experiencia",stat2:"Proyectos realizados",stat3:"Especializaciones",stat4:"Idiomas",stat5:"Soporte 24/7",
+  cctv_title:"Videovigilancia CCTV",cctv_desc:"Diseño, instalación y configuración de sistemas de vigilancia analógicos e IP para instalaciones comerciales y residenciales.",
+  cctv_f1:"Cámaras IP de alta resolución hasta 4K con visión nocturna",cctv_f2:"Sistemas DVR/NVR con almacenamiento en nube y local",cctv_f3:"Cámaras PTZ para control total y seguimiento inteligente",cctv_f4:"Acceso remoto via app móvil y navegador",cctv_f5:"Tendido de cables CoAx, UTP y Fiber con montaje de soportes",
+  ac_title:"Control de Acceso",ac_c1t:"Cerraduras inteligentes",ac_c1d:"Instalación y programación de cerraduras inteligentes RFID, tarjetas, huella, PIN y app.",
+  ac_c2t:"Biometría facial e iris",ac_c2d:"Sistemas biométricos avanzados — huella digital, reconocimiento facial e iris.",
+  ac_c3t:"Torniquetes y barreras",ac_c3d:"Instalación de torniquetes y barreras flap integradas con sistemas de asistencia.",
+  ac_c4t:"Gestión centralizada",ac_c4d:"Software de gestión centralizada de permisos, registros y reportes en tiempo real.",
+  ac_c5t:"Integración de alarmas",ac_c5d:"Integración con alarmas, incendio y CCTV para solución de seguridad completa.",
+  ac_c6t:"Control remoto",ac_c6d:"Bloquear/desbloquear puertas y gestionar permisos remotamente vía app.",
+  fw_title:"Firewall y Seguridad de Redes",fw_f1t:"UTM & Firewall de nueva generación",fw_f1d:"Configuración de firewalls avanzados con IPS/IDS, filtrado de contenido y protección de amenazas.",
+  fw_f2t:"VPN Site-to-Site & Remoto",fw_f2d:"Configuración VPN para conectar sucursales y acceso remoto via IPSec, SSL, WireGuard.",
+  fw_f3t:"QoS & Gestión de ancho de banda",fw_f3d:"Priorización de tráfico y garantía de calidad de servicio para aplicaciones críticas.",
+  fw_f4t:"Monitoreo y registro",fw_f4d:"Panel de monitoreo en tiempo real, registros detallados y alertas instantáneas.",
+  net_title:"Redes e Infraestructura",net_c1t:"Switches gestionados",net_c1d:"Config Cisco, Huawei, TP-Link con VLAN, STP, Port Security y QoS.",net_c2t:"Routing y Protocolos",net_c2d:"OSPF, BGP, EIGRP y enrutamiento estático para redes complejas.",net_c3t:"Redes inalámbricas",net_c3d:"Cobertura WiFi completa con UniFi, Cisco, Aruba y controlador central.",net_c4t:"Diseño de redes",net_c4d:"Diagramas de red, diseño de infraestructura y documentación según mejores prácticas.",net_c5t:"SD-WAN & Conexión sucursales",net_c5d:"Conectar sucursales via SD-WAN para optimizar rendimiento.",net_c6t:"Enlaces UniFi & PTP",net_c6d:"Radioenlaces punto a punto de larga distancia y alta velocidad.",net_c7t:"Servidores & Dominio",net_c7d:"Instalar Windows/Linux, AD, DNS, DHCP, Hyper-V/VMware.",net_c8t:"Monitoreo de red",net_c8d:"PRTG, Zabbix, SolarWinds para monitoreo y detección temprana de fallos.",
+  cable_title:"Cableado Estructurado",cable_c5e:"Adecuado para redes domésticas y pequeñas oficinas hasta 100m.",cable_c6:"Estándar recomendado para locales comerciales y proyectos grandes.",cable_fiber:"Fibra óptica multimodo para largas distancias y velocidades ultra-rápidas.",cable_os2:"Fibra monomodo para grandes distancias entre edificios.",
+  cbl_s1k:"Estándar instalación",cbl_s2k:"Cuartos de distribución",cbl_s3k:"Patch panels",cbl_s4k:"Distancia máx UTP",cbl_s5k:"Distancia fibra",cbl_s6k:"Prueba de cables",cbl_s7k:"Método de instalación",cbl_s8k:"Documentación",
+  pbx_title:"PBX IP & Analógico",pbx_f1n:"Conexión de sucursales",pbx_f1d:"Interconexión de sucursales via SIP Trunk y VoIP a costo cero.",pbx_f2n:"IVR y recepcionista virtual",pbx_f2d:"Menús de voz interactivos y enrutamiento por departamento.",pbx_f3n:"Grabación y reportes",pbx_f3d:"Grabación completa y reportes de llamadas entrantes/salientes.",pbx_f4n:"Integración call center",pbx_f4d:"Integración con software de call center y CRM.",pbx_f5n:"Softphone móvil",pbx_f5d:"Conectar empleados via Softphone en móvil desde cualquier lugar.",
+  pw_title:"Recuperación de contraseñas",pw_sub:"Servicio profesional y seguro para recuperar acceso a dispositivos de red y CCTV",
+  pw_c1t:"Cisco Routers & Switches",pw_c1d:"Recuperación de contraseña Cisco via Password Recovery Mode sin perder configuración.",pw_c2t:"Juniper Routers & Firewalls",pw_c2d:"Reset de contraseña Root en Juniper SRX, EX y MX de forma segura.",pw_c3t:"Sistemas DVR/NVR CCTV",pw_c3d:"Recuperación de contraseñas Hikvision, Dahua, Xiongmai por métodos especializados.",pw_warn:"Solo uso autorizado ✓",
+  ct_title:"Contáctame",ct_phone_lbl:"TELÉFONO",ct_loc_lbl:"UBICACIÓN",ct_loc_val:"Arabia Saudita",ct_avail_lbl:"DISPONIBILIDAD",ct_avail_val:"Sáb – Jue · 8h–20h",
+  cf_name:"// Nombre",cf_phone:"// Teléfono",cf_service:"// Servicio requerido",cf_msg:"// Mensaje",cf_submit:"ENVIAR",cf_ok:"✓ Enviado — ¡Te contacto pronto!",
+  footer_name:"Wahaj Hazzazi",footer_rights:"Todos los derechos reservados"
+},
+
+de:{
+  nav_cctv:"CCTV",nav_access:"Zugang",nav_fw:"Firewall",nav_net:"Netzwerk",nav_cable:"Verkabelung",nav_pbx:"PBX",nav_pw:"Passwörter",nav_contact:"Kontakt",
+  hero_badge:"Netzwerk- & Sicherheitsingenieur",hero_desc:"Umfassende Expertise in der Planung und Umsetzung technischer Infrastrukturen — CCTV, Netzwerke, Firewalls, Callcenter und Server.",
+  hero_btn1:"Leistungen ansehen",hero_btn2:"Kontakt aufnehmen",
+  stat1:"Jahre Erfahrung",stat2:"Projekte abgeschlossen",stat3:"Fachgebiete",stat4:"Sprachen",stat5:"24/7 Support",
+  cctv_title:"Videoüberwachung CCTV",cctv_desc:"Planung, Installation und Konfiguration von analogen und IP-Überwachungssystemen für Gewerbe und Wohngebäude.",
+  cctv_f1:"IP-Kameras bis 4K mit Nachtsicht",cctv_f2:"DVR/NVR-Systeme mit Cloud- und Lokalspeicher",cctv_f3:"PTZ-Kameras für Vollkontrolle und intelligentes Tracking",cctv_f4:"Fernzugriff über App und Browser",cctv_f5:"CoAx-, UTP- und Glasfaserkabel verlegen und Halter montieren",
+  ac_title:"Zutrittskontrolle",ac_c1t:"Intelligente Schlösser",ac_c1d:"Installation und Programmierung smarter Schlösser mit RFID, Karten, Fingerabdruck, PIN und App.",
+  ac_c2t:"Biometrie (Gesicht & Iris)",ac_c2d:"Fortschrittliche biometrische Systeme — Fingerabdruck, Gesichtserkennung, Irisscan.",
+  ac_c3t:"Zugangstore",ac_c3d:"Installation von Drehkreuzen und Flap-Barrieren mit Zeiterfassungsanbindung.",
+  ac_c4t:"Zentrale Verwaltung",ac_c4d:"Software für zentrale Verwaltung von Zugriffsrechten, Protokollen und Echtzeitberichten.",
+  ac_c5t:"Alarmintegration",ac_c5d:"Integration mit Alarm-, Brandschutz- und CCTV-Systemen.",
+  ac_c6t:"Fernsteuerung",ac_c6d:"Türen per App sperren/entsperren und Berechtigungen jederzeit von überall verwalten.",
+  fw_title:"Firewall & Netzwerksicherheit",fw_f1t:"UTM & Next-Gen Firewall",fw_f1d:"Konfiguration von UTM-Firewalls mit IPS/IDS, Inhaltsfilterung und Bedrohungsschutz.",
+  fw_f2t:"VPN Site-to-Site & Remote",fw_f2d:"VPN-Einrichtung zur sicheren Filialvernetzung und Remote-Zugriff via IPSec, SSL, WireGuard.",
+  fw_f3t:"QoS & Bandbreitenmanagement",fw_f3d:"Verkehrspriorisierung und Dienstqualitätssicherung für kritische Anwendungen.",
+  fw_f4t:"Netzwerküberwachung & Protokollierung",fw_f4d:"Echtzeit-Dashboard, detaillierte Ereignisprotokolle und sofortige Bedrohungsalarme.",
+  net_title:"Netzwerke & Infrastruktur",net_c1t:"Managed Switches",net_c1d:"Konfiguration Cisco, Huawei, TP-Link mit VLAN, STP, Port Security und QoS.",net_c2t:"Routing & Protokolle",net_c2d:"OSPF, BGP, EIGRP und statisches Routing für komplexe Netzwerke.",net_c3t:"Drahtlose Netzwerke",net_c3d:"Umfassende WLAN-Abdeckung mit UniFi, Cisco, Aruba und zentralem Controller.",net_c4t:"Netzwerkplanung",net_c4d:"Netzwerkdiagramme und Infrastrukturdokumentation nach Best Practices.",net_c5t:"SD-WAN & Filialverbindung",net_c5d:"Filialvernetzung via SD-WAN für Leistungsoptimierung und automatischen Failover.",net_c6t:"UniFi & PTP-Verbindungen",net_c6d:"Drahtlose Punkt-zu-Punkt-Verbindungen über große Entfernungen.",net_c7t:"Server & Domain",net_c7d:"Windows/Linux-Server, Active Directory, DNS, DHCP, Hyper-V/VMware installieren.",net_c8t:"Netzwerkmonitoring",net_c8d:"PRTG, Zabbix, SolarWinds zur Leistungsüberwachung und Fehlererkennung.",
+  cable_title:"Strukturierte Verkabelung",cable_c5e:"Geeignet für Heim- und kleine Büronetzwerke bis 100m.",cable_c6:"Empfohlener Standard für Gewerbeobjekte und Großprojekte.",cable_fiber:"Multimode-Glasfaser für große Entfernungen und Höchstgeschwindigkeiten.",cable_os2:"Singlemode-Glasfaser für sehr große Gebäudeabstände.",
+  cbl_s1k:"Installationsstandard",cbl_s2k:"Verteilerräume",cbl_s3k:"Patchfelder",cbl_s4k:"Max. UTP-Distanz",cbl_s5k:"Glasfaser-Distanz",cbl_s6k:"Kabeltest",cbl_s7k:"Verlegemethode",cbl_s8k:"Dokumentation",
+  pbx_title:"IP- & Analog-Telefonanlage",pbx_f1n:"Filialverbindung",pbx_f1d:"Filialvernetzung via SIP Trunk und VoIP ohne Kosten.",pbx_f2n:"IVR & Auto-Attendant",pbx_f2d:"Interaktive Sprachmenüs und Anrufweiterleitung nach Abteilung.",pbx_f3n:"Gesprächsaufzeichnung & Berichte",pbx_f3d:"Vollständige Gesprächsaufzeichnung und detaillierte Berichte.",pbx_f4n:"Callcenter-Integration",pbx_f4d:"Integration mit Callcenter-Software und CRM-Systemen.",pbx_f5n:"Mobiles Softphone",pbx_f5d:"Mitarbeiter via Softphone auf dem Mobilgerät verbinden.",
+  pw_title:"Passwort-Wiederherstellung",pw_sub:"Professioneller und sicherer Service zur Wiederherstellung des Zugriffs auf Netzwerkgeräte und CCTV",
+  pw_c1t:"Cisco Router & Switches",pw_c1d:"Cisco-Passwort-Wiederherstellung ohne Verlust der Konfiguration.",pw_c2t:"Juniper Router & Firewalls",pw_c2d:"Root-Passwort-Reset auf Juniper SRX, EX und MX-Geräten.",pw_c3t:"CCTV DVR/NVR-Systeme",pw_c3d:"Passwort-Wiederherstellung für Hikvision, Dahua, Xiongmai und andere.",pw_warn:"Nur autorisierte Nutzung ✓",
+  ct_title:"Kontakt aufnehmen",ct_phone_lbl:"TELEFON",ct_loc_lbl:"STANDORT",ct_loc_val:"Saudi-Arabien",ct_avail_lbl:"VERFÜGBARKEIT",ct_avail_val:"Sa – Do · 8–20 Uhr",
+  cf_name:"// Name",cf_phone:"// Telefon",cf_service:"// Gewünschter Service",cf_msg:"// Nachricht",cf_submit:"SENDEN",cf_ok:"✓ Gesendet — Ich melde mich bald!",
+  footer_name:"Wahaj Hazzazi",footer_rights:"Alle Rechte vorbehalten"
+},
+
+tr:{
+  nav_cctv:"CCTV",nav_access:"Erişim",nav_fw:"Güvenlik Duvarı",nav_net:"Ağ",nav_cable:"Kablolama",nav_pbx:"PBX",nav_pw:"Şifreler",nav_contact:"İletişim",
+  hero_badge:"Ağ ve Güvenlik Mühendisi",hero_desc:"CCTV, ağ altyapısı, güvenlik duvarları, çağrı merkezleri ve sunucu kurulumunda kapsamlı deneyim.",
+  hero_btn1:"Hizmetleri Gör",hero_btn2:"İletişime Geç",
+  stat1:"Yıllık Deneyim",stat2:"Tamamlanan Proje",stat3:"Uzmanlık Alanı",stat4:"Dil Desteği",stat5:"7/24 Destek",
+  cctv_title:"CCTV Gözetim Sistemleri",cctv_desc:"Ticari ve konut tesisleri için analog ve IP gözetim sistemlerinin tasarımı, kurulumu ve yapılandırması.",
+  cctv_f1:"4K'ya kadar yüksek çözünürlüklü IP kameralar ve gece görüşü",cctv_f2:"Bulut ve yerel depolama ile DVR/NVR sistemleri",cctv_f3:"Tam kontrol ve akıllı takip için PTZ kameralar",cctv_f4:"Mobil uygulama ve tarayıcı üzerinden uzaktan erişim",cctv_f5:"CoAx, UTP ve Fiber kablo döşeme ile braket montajı",
+  ac_title:"Erişim Kontrolü",ac_c1t:"Akıllı Kilitler",ac_c1d:"RFID, kart, parmak izi, PIN ve mobil uygulama ile akıllı kilit kurulumu.",
+  ac_c2t:"Biyometri (Yüz & İris)",ac_c2d:"Parmak izi, yüz tanıma ve iris tarama ile gelişmiş biyometrik sistemler.",
+  ac_c3t:"Geçiş Bariyerleri",ac_c3d:"Devam takip sistemleriyle entegre turnike ve flap bariyer kurulumu.",
+  ac_c4t:"Merkezi Yönetim",ac_c4d:"Kullanıcı izinleri, erişim günlükleri ve gerçek zamanlı raporlar için merkezi yönetim yazılımı.",
+  ac_c5t:"Alarm Entegrasyonu",ac_c5d:"Alarm, yangın ve CCTV sistemleriyle entegrasyon.",
+  ac_c6t:"Uzaktan Kontrol",ac_c6d:"Uygulama üzerinden her yerden kapıları kilitleyin/açın.",
+  fw_title:"Güvenlik Duvarı & Ağ Güvenliği",fw_f1t:"UTM & Yeni Nesil Güvenlik Duvarı",fw_f1d:"IPS/IDS, içerik filtreleme ve gelişmiş tehdit koruması ile gelişmiş güvenlik duvarı yapılandırması.",
+  fw_f2t:"VPN Site-to-Site & Uzaktan",fw_f2d:"IPSec, SSL ve WireGuard aracılığıyla şube bağlantısı için VPN kurulumu.",
+  fw_f3t:"QoS & Bant Genişliği Yönetimi",fw_f3d:"Kritik uygulamalar için trafik önceliklendirme ve hizmet kalitesi güvencesi.",
+  fw_f4t:"Ağ İzleme & Günlükleme",fw_f4d:"Gerçek zamanlı izleme, ayrıntılı olay günlükleri ve anlık uyarılar.",
+  net_title:"Ağ & Altyapı",net_c1t:"Yönetilen Switchler",net_c1d:"VLAN, STP, Port Security ile Cisco, Huawei, TP-Link yapılandırması.",net_c2t:"Yönlendirme & Protokoller",net_c2d:"Karmaşık ağlar için OSPF, BGP, EIGRP ve statik yönlendirme.",net_c3t:"Kablosuz Ağlar",net_c3d:"Merkezi Controller ile UniFi, Cisco, Aruba WiFi kapsamı tasarımı.",net_c4t:"Ağ Tasarımı",net_c4d:"Ağ diyagramları ve altyapı belgelendirmesi.",net_c5t:"SD-WAN & Şube Bağlantısı",net_c5d:"Performans optimizasyonu için SD-WAN ile şube bağlantısı.",net_c6t:"UniFi & PTP Bağlantıları",net_c6d:"Uzun mesafeli yüksek hızlı noktadan noktaya bağlantılar.",net_c7t:"Sunucular & Domain",net_c7d:"Windows/Linux, AD, DNS, DHCP, Hyper-V kurulumu.",net_c8t:"Ağ İzleme",net_c8d:"Performans izleme ve erken hata tespiti için PRTG, Zabbix, SolarWinds.",
+  cable_title:"Yapılandırılmış Kablolama",cable_c5e:"Ev ve küçük ofis ağları için 100m'ye kadar uygun.",cable_c6:"Ticari tesisler ve büyük projeler için önerilen standart.",cable_fiber:"Uzun mesafe ve ultra hızlı bağlantı için çok modlu fiber optik.",cable_os2:"Binalar arası çok uzun mesafeler için tek modlu fiber.",
+  cbl_s1k:"Kurulum Standardı",cbl_s2k:"Dağıtım Odaları",cbl_s3k:"Patch Paneller",cbl_s4k:"Max UTP Mesafesi",cbl_s5k:"Fiber Mesafesi",cbl_s6k:"Kablo Testi",cbl_s7k:"Döşeme Yöntemi",cbl_s8k:"Belgelendirme",
+  pbx_title:"IP & Analog Santral (PBX)",pbx_f1n:"Şube Bağlantısı",pbx_f1d:"SIP Trunk ve VoIP aracılığıyla sıfır maliyetle şube bağlantısı.",pbx_f2n:"IVR & Otomatik Karşılama",pbx_f2d:"Etkileşimli sesli menüler ve departmana göre çağrı yönlendirme.",pbx_f3n:"Çağrı Kaydı & Raporlar",pbx_f3d:"Gelen/giden çağrıların tam kaydı ve ayrıntılı raporlar.",pbx_f4n:"Çağrı Merkezi Entegrasyonu",pbx_f4d:"Çağrı merkezi yazılımı ve CRM ile entegrasyon.",pbx_f5n:"Mobil Softphone",pbx_f5d:"Çalışanları her yerden mobil Softphone ile bağlayın.",
+  pw_title:"Şifre Kurtarma",pw_sub:"Ağ cihazlarına ve CCTV sistemlerine erişimi yeniden kazanmak için profesyonel hizmet",
+  pw_c1t:"Cisco Router & Switchler",pw_c1d:"Yapılandırma kaybetmeden Cisco şifre kurtarma.",pw_c2t:"Juniper Router & Güvenlik Duvarları",pw_c2d:"Juniper SRX, EX ve MX'te güvenli root şifre sıfırlama.",pw_c3t:"CCTV DVR/NVR Sistemleri",pw_c3d:"Hikvision, Dahua, Xiongmai ve diğerleri için şifre kurtarma.",pw_warn:"Yalnızca yetkili kullanım ✓",
+  ct_title:"İletişime Geç",ct_phone_lbl:"TELEFON",ct_loc_lbl:"KONUM",ct_loc_val:"Suudi Arabistan",ct_avail_lbl:"MÜSAİTLİK",ct_avail_val:"Cmt – Per · 8:00–20:00",
+  cf_name:"// İsim",cf_phone:"// Telefon",cf_service:"// İstenen Hizmet",cf_msg:"// Mesaj",cf_submit:"GÖNDER",cf_ok:"✓ Gönderildi — Yakında sizinle iletişime geçeceğim!",
+  footer_name:"Wahaj Hazzazi",footer_rights:"Tüm Hakları Saklıdır"
+},
+
+ru:{
+  nav_cctv:"CCTV",nav_access:"Доступ",nav_fw:"Брандмауэр",nav_net:"Сети",nav_cable:"Кабели",nav_pbx:"АТС",nav_pw:"Пароли",nav_contact:"Контакт",
+  hero_badge:"Инженер по сетям и безопасности",hero_desc:"Обширный опыт в проектировании и внедрении технической инфраструктуры — видеонаблюдение, сети, брандмауэры, колл-центры и серверы.",
+  hero_btn1:"Посмотреть услуги",hero_btn2:"Связаться",
+  stat1:"Лет опыта",stat2:"Выполнено проектов",stat3:"Специализации",stat4:"Языков",stat5:"Поддержка 24/7",
+  cctv_title:"Видеонаблюдение CCTV",cctv_desc:"Проектирование, монтаж и настройка аналоговых и IP-систем видеонаблюдения для коммерческих и жилых объектов.",
+  cctv_f1:"IP-камеры высокого разрешения до 4K с ночным видением",cctv_f2:"DVR/NVR с облачным и локальным хранилищем",cctv_f3:"PTZ-камеры для полного контроля и умного отслеживания",cctv_f4:"Удалённый доступ через мобильное приложение и браузер",cctv_f5:"Прокладка кабелей CoAx, UTP, Fiber и монтаж кронштейнов",
+  ac_title:"Контроль доступа",ac_c1t:"Умные замки",ac_c1d:"Установка умных замков с RFID, картами, отпечатком, PIN и мобильным приложением.",
+  ac_c2t:"Биометрия (лицо и радужка)",ac_c2d:"Продвинутые биометрические системы — отпечатки, распознавание лиц, скан радужки.",
+  ac_c3t:"Турникеты и барьеры",ac_c3d:"Монтаж турникетов и флэп-барьеров с интеграцией системы учёта рабочего времени.",
+  ac_c4t:"Централизованное управление",ac_c4d:"ПО для управления правами доступа, журналами и отчётами в реальном времени.",
+  ac_c5t:"Интеграция охранной сигнализации",ac_c5d:"Интеграция с охранной, пожарной сигнализацией и CCTV.",
+  ac_c6t:"Дистанционное управление",ac_c6d:"Блокировка/разблокировка дверей и управление правами через приложение из любой точки.",
+  fw_title:"Брандмауэр и безопасность сети",fw_f1t:"UTM & NGFW",fw_f1d:"Настройка брандмауэров нового поколения с IPS/IDS, фильтрацией контента и защитой от угроз.",
+  fw_f2t:"VPN Site-to-Site и удалённый доступ",fw_f2d:"Настройка VPN для безопасного подключения филиалов через IPSec, SSL, WireGuard.",
+  fw_f3t:"QoS и управление полосой пропускания",fw_f3d:"Приоритизация трафика и гарантия качества обслуживания для критических приложений.",
+  fw_f4t:"Мониторинг сети и журналирование",fw_f4d:"Панель мониторинга в реальном времени, подробные журналы событий и мгновенные предупреждения.",
+  net_title:"Сети и инфраструктура",net_c1t:"Управляемые коммутаторы",net_c1d:"Настройка Cisco, Huawei, TP-Link с VLAN, STP, Port Security и QoS.",net_c2t:"Маршрутизация и протоколы",net_c2d:"OSPF, BGP, EIGRP и статическая маршрутизация для сложных сетей.",net_c3t:"Беспроводные сети",net_c3d:"Полное WiFi-покрытие с UniFi, Cisco, Aruba и централизованным контроллером.",net_c4t:"Проектирование сети",net_c4d:"Сетевые диаграммы и документация инфраструктуры по лучшим практикам.",net_c5t:"SD-WAN и подключение филиалов",net_c5d:"Подключение филиалов через SD-WAN для оптимизации производительности.",net_c6t:"Каналы UniFi & PTP",net_c6d:"Беспроводные каналы точка-точка для больших расстояний с высокой скоростью.",net_c7t:"Серверы и домен",net_c7d:"Установка Windows/Linux, AD, DNS, DHCP, Hyper-V/VMware.",net_c8t:"Мониторинг сети",net_c8d:"PRTG, Zabbix, SolarWinds для мониторинга производительности и обнаружения сбоев.",
+  cable_title:"Структурированный кабельный монтаж",cable_c5e:"Подходит для домашних и небольших офисных сетей до 100м.",cable_c6:"Рекомендованный стандарт для коммерческих объектов.",cable_fiber:"Многомодовое оптическое волокно для больших расстояний.",cable_os2:"Одномодовое волокно для очень больших расстояний между зданиями.",
+  cbl_s1k:"Стандарт монтажа",cbl_s2k:"Распределительные комнаты",cbl_s3k:"Патч-панели",cbl_s4k:"Макс. расстояние UTP",cbl_s5k:"Расстояние Fiber",cbl_s6k:"Тестирование кабелей",cbl_s7k:"Метод прокладки",cbl_s8k:"Документация",
+  pbx_title:"IP и аналоговая АТС",pbx_f1n:"Подключение филиалов",pbx_f1d:"Подключение филиалов через SIP Trunk и VoIP без затрат.",pbx_f2n:"IVR и автоответчик",pbx_f2d:"Интерактивные голосовые меню и маршрутизация вызовов по отделам.",pbx_f3n:"Запись звонков и отчёты",pbx_f3d:"Полная запись звонков и детальные отчёты по входящим/исходящим.",pbx_f4n:"Интеграция колл-центра",pbx_f4d:"Интеграция с ПО колл-центра и CRM-системами.",pbx_f5n:"Мобильный Softphone",pbx_f5d:"Подключение сотрудников через Softphone на мобильном устройстве.",
+  pw_title:"Восстановление паролей",pw_sub:"Профессиональный и безопасный сервис восстановления доступа к сетевым устройствам и системам CCTV",
+  pw_c1t:"Cisco Маршрутизаторы и коммутаторы",pw_c1d:"Восстановление пароля Cisco через режим Password Recovery без потери конфигурации.",pw_c2t:"Juniper Маршрутизаторы и брандмауэры",pw_c2d:"Безопасный сброс Root-пароля на Juniper SRX, EX и MX.",pw_c3t:"Системы DVR/NVR CCTV",pw_c3d:"Восстановление паролей Hikvision, Dahua, Xiongmai специализированными методами.",pw_warn:"Только авторизованное использование ✓",
+  ct_title:"Связаться со мной",ct_phone_lbl:"ТЕЛЕФОН",ct_loc_lbl:"МЕСТОПОЛОЖЕНИЕ",ct_loc_val:"Саудовская Аравия",ct_avail_lbl:"ДОСТУПНОСТЬ",ct_avail_val:"Сб – Чт · 8:00–20:00",
+  cf_name:"// Имя",cf_phone:"// Телефон",cf_service:"// Нужная услуга",cf_msg:"// Сообщение",cf_submit:"ОТПРАВИТЬ",cf_ok:"✓ Отправлено — Скоро свяжусь с вами!",
+  footer_name:"Wahaj Hazzazi",footer_rights:"Все права защищены"
+},
+
+zh:{
+  nav_cctv:"监控",nav_access:"门禁",nav_fw:"防火墙",nav_net:"网络",nav_cable:"布线",nav_pbx:"PBX",nav_pw:"密码",nav_contact:"联系",
+  hero_badge:"网络与安全工程师",hero_desc:"在设计和实施技术基础设施方面拥有丰富经验——视频监控、网络、防火墙、呼叫中心和服务器。",
+  hero_btn1:"查看服务",hero_btn2:"联系我",
+  stat1:"年经验",stat2:"完成项目",stat3:"技术专长",stat4:"支持语言",stat5:"全天候支持",
+  cctv_title:"视频监控系统",cctv_desc:"为商业、住宅和工业设施设计、安装和配置模拟及IP监控系统。",
+  cctv_f1:"高达4K的高清IP摄像机，配备夜视功能",cctv_f2:"支持云存储和本地存储的DVR/NVR系统",cctv_f3:"用于全面控制和智能追踪的PTZ摄像机",cctv_f4:"通过移动应用和浏览器远程访问摄像机",cctv_f5:"铺设同轴、UTP和光纤电缆并安装支架",
+  ac_title:"门禁控制",ac_c1t:"智能锁",ac_c1d:"安装和编程RFID、卡片、指纹、PIN码及手机应用智能锁。",
+  ac_c2t:"人脸与虹膜识别",ac_c2d:"先进的生物识别系统——指纹、人脸识别、虹膜扫描。",
+  ac_c3t:"通道闸机",ac_c3d:"安装与考勤系统集成的三辊闸和摆闸。",
+  ac_c4t:"集中管理",ac_c4d:"用于用户权限、访问日志和实时报告的集中管理软件。",
+  ac_c5t:"报警系统集成",ac_c5d:"与报警、消防和视频监控系统集成，实现全面安全解决方案。",
+  ac_c6t:"远程控制",ac_c6d:"随时随地通过应用锁定/解锁门并管理权限。",
+  fw_title:"防火墙与网络安全",fw_f1t:"UTM和下一代防火墙",fw_f1d:"配置先进防火墙，包括IPS/IDS、内容过滤和高级威胁防护。",
+  fw_f2t:"站点到站点和远程VPN",fw_f2d:"通过IPSec、SSL和WireGuard设置VPN实现安全的分支连接和远程访问。",
+  fw_f3t:"QoS与带宽管理",fw_f3d:"为关键应用进行流量优先级划分和服务质量保障。",
+  fw_f4t:"网络监控与日志记录",fw_f4d:"实时监控仪表板、详细事件日志和即时威胁警报。",
+  net_title:"网络与基础设施",net_c1t:"托管交换机",net_c1d:"配置Cisco、华为、TP-Link交换机，包括VLAN、STP、端口安全和QoS。",net_c2t:"路由与协议",net_c2d:"为复杂多层网络配置OSPF、BGP、EIGRP和静态路由。",net_c3t:"无线网络",net_c3d:"使用UniFi、Cisco、Aruba和集中控制器设计全面WiFi覆盖。",net_c4t:"网络设计",net_c4d:"根据最佳实践绘制网络图和基础设施文档。",net_c5t:"SD-WAN与分支连接",net_c5d:"通过SD-WAN连接公司分支以优化性能和自动故障转移。",net_c6t:"UniFi与PTP链路",net_c6d:"长距离高速低延迟无线点对点链路。",net_c7t:"服务器与域",net_c7d:"安装Windows/Linux、AD、DNS、DHCP、Hyper-V/VMware。",net_c8t:"网络监控",net_c8d:"PRTG、Zabbix、SolarWinds用于性能监控和早期故障检测。",
+  cable_title:"结构化布线",cable_c5e:"适用于家庭和小型办公室网络，最远100米。",cable_c6:"商业场所和大型项目的推荐标准。",cable_fiber:"多模光纤用于长距离超高速连接。",cable_os2:"单模光纤用于建筑间超长距离连接。",
+  cbl_s1k:"安装标准",cbl_s2k:"配线间",cbl_s3k:"配线架",cbl_s4k:"最大UTP距离",cbl_s5k:"光纤距离",cbl_s6k:"电缆测试",cbl_s7k:"布线方法",cbl_s8k:"文档",
+  pbx_title:"IP与模拟PBX",pbx_f1n:"分支连接",pbx_f1d:"通过SIP中继和VoIP零成本连接公司分支。",pbx_f2n:"IVR和自动话务员",pbx_f2d:"交互式语音菜单和按部门及时间的呼叫路由。",pbx_f3n:"通话录音与报告",pbx_f3d:"完整通话录音和详细的入/出站通话报告。",pbx_f4n:"呼叫中心集成",pbx_f4d:"与呼叫中心软件和CRM系统集成。",pbx_f5n:"手机软电话",pbx_f5d:"通过手机软电话从任何地方连接员工。",
+  pw_title:"密码恢复",pw_sub:"专业、安全的服务，用于恢复对网络设备和视频监控系统的访问",
+  pw_c1t:"Cisco路由器和交换机",pw_c1d:"通过密码恢复模式恢复Cisco密码而不丢失配置。",pw_c2t:"Juniper路由器和防火墙",pw_c2d:"安全重置Juniper SRX、EX和MX设备上的Root密码。",pw_c3t:"DVR/NVR视频监控系统",pw_c3d:"使用专业方法恢复Hikvision、Dahua、Xiongmai等系统密码。",pw_warn:"仅限授权使用 ✓",
+  ct_title:"联系我",ct_phone_lbl:"电话",ct_loc_lbl:"位置",ct_loc_val:"沙特阿拉伯",ct_avail_lbl:"可用时间",ct_avail_val:"周六至周四 · 上午8时至晚8时",
+  cf_name:"// 姓名",cf_phone:"// 电话",cf_service:"// 所需服务",cf_msg:"// 留言",cf_submit:"发送",cf_ok:"✓ 已发送 — 我会很快与您联系！",
+  footer_name:"Wahaj Hazzazi",footer_rights:"版权所有"
+},
+
+hi:{
+  nav_cctv:"CCTV",nav_access:"एक्सेस",nav_fw:"फ़ायरवॉल",nav_net:"नेटवर्क",nav_cable:"केबलिंग",nav_pbx:"PBX",nav_pw:"पासवर्ड",nav_contact:"संपर्क",
+  hero_badge:"नेटवर्क और सुरक्षा इंजीनियर",hero_desc:"CCTV, नेटवर्किंग, फ़ायरवॉल, कॉल सेंटर और सर्वर में तकनीकी बुनियादी ढांचे के डिज़ाइन और कार्यान्वयन में व्यापक विशेषज्ञता।",
+  hero_btn1:"सेवाएं देखें",hero_btn2:"संपर्क करें",
+  stat1:"वर्षों का अनुभव",stat2:"पूर्ण परियोजनाएं",stat3:"विशेषज्ञता",stat4:"भाषाएं",stat5:"24/7 सहायता",
+  cctv_title:"CCTV निगरानी",cctv_desc:"व्यावसायिक, आवासीय और औद्योगिक सुविधाओं के लिए एनालॉग और IP निगरानी प्रणालियों का डिज़ाइन, स्थापना और कॉन्फ़िगरेशन।",
+  cctv_f1:"नाइट विज़न के साथ 4K तक हाई-रेज़ IP कैमरे",cctv_f2:"क्लाउड और लोकल स्टोरेज के साथ DVR/NVR सिस्टम",cctv_f3:"पूर्ण नियंत्रण के लिए PTZ कैमरे",cctv_f4:"मोबाइल ऐप के माध्यम से रिमोट एक्सेस",cctv_f5:"CoAx, UTP और Fiber केबल बिछाना",
+  ac_title:"एक्सेस कंट्रोल",ac_c1t:"स्मार्ट लॉक",ac_c1d:"RFID, कार्ड, फिंगरप्रिंट, PIN और मोबाइल ऐप स्मार्ट लॉक स्थापना।",
+  ac_c2t:"बायोमेट्रिक (चेहरा और आईरिस)",ac_c2d:"उन्नत बायोमेट्रिक सिस्टम — फिंगरप्रिंट, चेहरा पहचान, आईरिस स्कैन।",
+  ac_c3t:"एक्सेस गेट",ac_c3d:"उपस्थिति प्रणाली के साथ एकीकृत टर्निस्टाइल और फ्लैप बैरियर।",
+  ac_c4t:"केंद्रीय प्रबंधन",ac_c4d:"उपयोगकर्ता अनुमतियों, लॉग और रियल-टाइम रिपोर्ट के लिए सॉफ्टवेयर।",
+  ac_c5t:"अलार्म एकीकरण",ac_c5d:"अलार्म, आग और CCTV सिस्टम के साथ एकीकरण।",
+  ac_c6t:"रिमोट कंट्रोल",ac_c6d:"ऐप के माध्यम से कहीं से भी दरवाजे लॉक/अनलॉक करें।",
+  fw_title:"फ़ायरवॉल और नेटवर्क सुरक्षा",fw_f1t:"UTM और नेक्स्ट-जेन फ़ायरवॉल",fw_f1d:"IPS/IDS और सामग्री फ़िल्टरिंग के साथ उन्नत फ़ायरवॉल कॉन्फ़िगरेशन।",
+  fw_f2t:"VPN साइट-टू-साइट और रिमोट",fw_f2d:"IPSec, SSL, WireGuard के माध्यम से VPN सेटअप।",
+  fw_f3t:"QoS और बैंडविड्थ प्रबंधन",fw_f3d:"महत्वपूर्ण अनुप्रयोगों के लिए ट्रैफिक प्राथमिकता।",
+  fw_f4t:"नेटवर्क मॉनिटरिंग और लॉगिंग",fw_f4d:"रियल-टाइम डैशबोर्ड और तत्काल अलर्ट।",
+  net_title:"नेटवर्क और इंफ्रास्ट्रक्चर",net_c1t:"मैनेज्ड स्विच",net_c1d:"VLAN, STP के साथ Cisco, Huawei, TP-Link कॉन्फ़िगरेशन।",net_c2t:"रूटिंग और प्रोटोकॉल",net_c2d:"जटिल नेटवर्क के लिए OSPF, BGP, EIGRP।",net_c3t:"वायरलेस नेटवर्क",net_c3d:"UniFi, Cisco, Aruba के साथ व्यापक WiFi कवरेज।",net_c4t:"नेटवर्क डिज़ाइन",net_c4d:"सर्वोत्तम प्रथाओं के अनुसार नेटवर्क आरेख।",net_c5t:"SD-WAN और शाखा कनेक्टिविटी",net_c5d:"प्रदर्शन अनुकूलन के लिए SD-WAN।",net_c6t:"UniFi और PTP लिंक",net_c6d:"लंबी दूरी के लिए पॉइंट-टू-पॉइंट वायरलेस लिंक।",net_c7t:"सर्वर और डोमेन",net_c7d:"Windows/Linux, AD, DNS, DHCP इंस्टॉलेशन।",net_c8t:"नेटवर्क मॉनिटरिंग",net_c8d:"प्रदर्शन निगरानी के लिए PRTG, Zabbix।",
+  cable_title:"स्ट्रक्चर्ड केबलिंग",cable_c5e:"घर और छोटे दफ्तर के नेटवर्क के लिए 100m तक।",cable_c6:"व्यावसायिक परिसर के लिए अनुशंसित मानक।",cable_fiber:"लंबी दूरी के लिए मल्टीमोड फाइबर ऑप्टिक।",cable_os2:"इमारतों के बीच बहुत लंबी दूरी के लिए सिंगलमोड।",
+  cbl_s1k:"इंस्टॉलेशन मानक",cbl_s2k:"डिस्ट्रीब्यूशन रूम",cbl_s3k:"पैच पैनल",cbl_s4k:"अधिकतम UTP दूरी",cbl_s5k:"फाइबर दूरी",cbl_s6k:"केबल परीक्षण",cbl_s7k:"बिछाने की विधि",cbl_s8k:"दस्तावेज़ीकरण",
+  pbx_title:"IP और एनालॉग PBX",pbx_f1n:"शाखा कनेक्टिविटी",pbx_f1d:"SIP Trunk और VoIP के माध्यम से शून्य लागत पर शाखाएं जोड़ें।",pbx_f2n:"IVR और ऑटो-अटेंडेंट",pbx_f2d:"विभाग के अनुसार इंटरेक्टिव वॉयस मेनू और कॉल रूटिंग।",pbx_f3n:"कॉल रिकॉर्डिंग और रिपोर्ट",pbx_f3d:"पूर्ण कॉल रिकॉर्डिंग और विस्तृत रिपोर्ट।",pbx_f4n:"कॉल सेंटर एकीकरण",pbx_f4d:"कॉल सेंटर सॉफ्टवेयर और CRM के साथ एकीकरण।",pbx_f5n:"मोबाइल Softphone",pbx_f5d:"कहीं से भी मोबाइल पर Softphone के माध्यम से कर्मचारियों को जोड़ें।",
+  pw_title:"पासवर्ड रिकवरी",pw_sub:"नेटवर्क डिवाइस और CCTV सिस्टम तक पहुंच पुनः प्राप्त करने की पेशेवर सेवा",
+  pw_c1t:"Cisco राउटर और स्विच",pw_c1d:"कॉन्फ़िगरेशन खोए बिना Cisco पासवर्ड रिकवरी।",pw_c2t:"Juniper राउटर और फ़ायरवॉल",pw_c2d:"Juniper SRX, EX और MX पर Root पासवर्ड रीसेट।",pw_c3t:"CCTV DVR/NVR सिस्टम",pw_c3d:"Hikvision, Dahua, Xiongmai के लिए पासवर्ड रिकवरी।",pw_warn:"केवल अधिकृत उपयोग ✓",
+  ct_title:"संपर्क करें",ct_phone_lbl:"फ़ोन",ct_loc_lbl:"स्थान",ct_loc_val:"सऊदी अरब",ct_avail_lbl:"उपलब्धता",ct_avail_val:"शनि – गुरु · सुबह 8 – शाम 8",
+  cf_name:"// नाम",cf_phone:"// फ़ोन",cf_service:"// आवश्यक सेवा",cf_msg:"// संदेश",cf_submit:"भेजें",cf_ok:"✓ भेजा गया — मैं जल्द ही संपर्क करूंगा!",
+  footer_name:"Wahaj Hazzazi",footer_rights:"सर्वाधिकार सुरक्षित"
+},
+
+ur:{
+  nav_cctv:"کیمرے",nav_access:"رسائی",nav_fw:"فائروال",nav_net:"نیٹ ورک",nav_cable:"کیبلنگ",nav_pbx:"PBX",nav_pw:"پاسورڈز",nav_contact:"رابطہ",
+  hero_badge:"نیٹ ورک اور سیکورٹی انجینئر",hero_desc:"CCTV، نیٹ ورکنگ، فائروال، کال سینٹر اور سرورز میں تکنیکی بنیادی ڈھانچے کی ڈیزائننگ اور نفاذ میں جامع مہارت۔",
+  hero_btn1:"خدمات دیکھیں",hero_btn2:"رابطہ کریں",
+  stat1:"سال کا تجربہ",stat2:"مکمل منصوبے",stat3:"تخصصات",stat4:"زبانیں",stat5:"ہمہ وقت سہارا",
+  cctv_title:"CCTV نگرانی",cctv_desc:"تجارتی، رہائشی اور صنعتی سہولیات کے لیے اینالاگ اور IP نگرانی نظام کی ڈیزائننگ، تنصیب اور ترتیب۔",
+  cctv_f1:"رات کی بینائی کے ساتھ 4K تک ہائی ریزولیوشن IP کیمرے",cctv_f2:"کلاؤڈ اور مقامی اسٹوریج کے ساتھ DVR/NVR سسٹم",cctv_f3:"مکمل کنٹرول کے لیے PTZ کیمرے",cctv_f4:"موبائل ایپ کے ذریعے ریموٹ رسائی",cctv_f5:"CoAx، UTP اور فائبر کیبل بچھانا",
+  ac_title:"رسائی کنٹرول",ac_c1t:"سمارٹ تالے",ac_c1d:"RFID، کارڈ، فنگرپرنٹ، PIN اور موبائل ایپ سمارٹ لاک تنصیب۔",
+  ac_c2t:"بائیومیٹرک (چہرہ اور آئیرس)",ac_c2d:"فنگرپرنٹ، چہرے کی پہچان اور آئیرس اسکین نظام۔",
+  ac_c3t:"رسائی گیٹ",ac_c3d:"حاضری نظام کے ساتھ ٹرنسٹائل اور فلیپ بیریئر تنصیب۔",
+  ac_c4t:"مرکزی انتظام",ac_c4d:"صارف اجازتوں، لاگز اور ریئل ٹائم رپورٹس کے لیے سافٹ ویئر۔",
+  ac_c5t:"الارم انٹیگریشن",ac_c5d:"الارم، آتشزدگی اور CCTV سسٹم کے ساتھ انضمام۔",
+  ac_c6t:"ریموٹ کنٹرول",ac_c6d:"ایپ کے ذریعے کہیں سے بھی دروازے لاک/انلاک کریں۔",
+  fw_title:"فائروال اور نیٹ ورک سیکورٹی",fw_f1t:"UTM اور نیکسٹ جین فائروال",fw_f1d:"IPS/IDS اور مواد فلٹرنگ کے ساتھ اعلی درجے کا فائروال ترتیب۔",
+  fw_f2t:"VPN سائٹ ٹو سائٹ اور ریموٹ",fw_f2d:"IPSec، SSL، WireGuard کے ذریعے VPN سیٹ اپ۔",
+  fw_f3t:"QoS اور بینڈوڈتھ انتظام",fw_f3d:"اہم ایپلیکیشنز کے لیے ٹریفک ترجیح بندی۔",
+  fw_f4t:"نیٹ ورک مانیٹرنگ اور لاگنگ",fw_f4d:"ریئل ٹائم ڈیش بورڈ اور فوری خطرے کے الرٹس۔",
+  net_title:"نیٹ ورک اور بنیادی ڈھانچہ",net_c1t:"مینیجڈ سوئچز",net_c1d:"VLAN، STP کے ساتھ Cisco، Huawei، TP-Link ترتیب۔",net_c2t:"روٹنگ اور پروٹوکولز",net_c2d:"پیچیدہ نیٹ ورکس کے لیے OSPF، BGP، EIGRP۔",net_c3t:"وائرلیس نیٹ ورکس",net_c3d:"مرکزی کنٹرولر کے ساتھ UniFi، Cisco، Aruba کوریج۔",net_c4t:"نیٹ ورک ڈیزائن",net_c4d:"بہترین طریقوں کے مطابق نیٹ ورک خاکے۔",net_c5t:"SD-WAN اور برانچ کنیکٹیویٹی",net_c5d:"کارکردگی بہتری کے لیے SD-WAN کنیکشن۔",net_c6t:"UniFi اور PTP لنکس",net_c6d:"لمبی دوری کے لیے پوائنٹ ٹو پوائنٹ وائرلیس لنکس۔",net_c7t:"سرورز اور ڈومین",net_c7d:"Windows/Linux، AD، DNS، DHCP تنصیب۔",net_c8t:"نیٹ ورک مانیٹرنگ",net_c8d:"PRTG، Zabbix کارکردگی نگرانی کے لیے۔",
+  cable_title:"منظم کیبلنگ",cable_c5e:"گھر اور چھوٹے دفتر کے نیٹ ورکس کے لیے 100m تک۔",cable_c6:"تجارتی احاطوں کے لیے تجویز کردہ معیار۔",cable_fiber:"لمبی دوری کے لیے ملٹی موڈ آپٹیکل فائبر۔",cable_os2:"عمارتوں کے درمیان بہت لمبی دوری کے لیے سنگل موڈ۔",
+  cbl_s1k:"تنصیب کا معیار",cbl_s2k:"تقسیم کے کمرے",cbl_s3k:"پیچ پینلز",cbl_s4k:"زیادہ سے زیادہ UTP فاصلہ",cbl_s5k:"فائبر فاصلہ",cbl_s6k:"کیبل ٹیسٹنگ",cbl_s7k:"بچھانے کا طریقہ",cbl_s8k:"دستاویزات",
+  pbx_title:"IP اور اینالاگ PBX",pbx_f1n:"برانچ کنیکٹیویٹی",pbx_f1d:"SIP Trunk اور VoIP کے ذریعے صفر لاگت پر برانچیں جوڑیں۔",pbx_f2n:"IVR اور آٹو اٹینڈنٹ",pbx_f2d:"انٹرایکٹو وائس مینو اور کال روٹنگ۔",pbx_f3n:"کال ریکارڈنگ اور رپورٹس",pbx_f3d:"مکمل کال ریکارڈنگ اور تفصیلی رپورٹس۔",pbx_f4n:"کال سینٹر انٹیگریشن",pbx_f4d:"کال سینٹر سافٹ ویئر اور CRM کے ساتھ انضمام۔",pbx_f5n:"موبائل Softphone",pbx_f5d:"کہیں سے بھی موبائل پر Softphone کے ذریعے ملازمین کو جوڑیں۔",
+  pw_title:"پاسورڈ ریکوری",pw_sub:"نیٹ ورک ڈیوائسز اور CCTV سسٹمز تک رسائی دوبارہ حاصل کرنے کی پیشہ ورانہ خدمت",
+  pw_c1t:"Cisco راؤٹرز اور سوئچز",pw_c1d:"کنفیگریشن کھوئے بغیر Cisco پاسورڈ ریکوری۔",pw_c2t:"Juniper راؤٹرز اور فائروالز",pw_c2d:"Juniper SRX، EX اور MX پر Root پاسورڈ ری سیٹ۔",pw_c3t:"CCTV DVR/NVR سسٹمز",pw_c3d:"Hikvision، Dahua، Xiongmai کے لیے پاسورڈ ریکوری۔",pw_warn:"صرف مجاز استعمال ✓",
+  ct_title:"رابطہ کریں",ct_phone_lbl:"فون",ct_loc_lbl:"مقام",ct_loc_val:"سعودی عرب",ct_avail_lbl:"دستیابی",ct_avail_val:"ہفتہ – جمعرات · صبح 8 – شام 8",
+  cf_name:"// نام",cf_phone:"// فون",cf_service:"// مطلوبہ خدمت",cf_msg:"// پیغام",cf_submit:"بھیجیں",cf_ok:"✓ بھیجا گیا — میں جلد رابطہ کروں گا!",
+  footer_name:"Wahaj Hazzazi",footer_rights:"تمام حقوق محفوظ ہیں"
+}
+};
+
+/* RTL languages */
+const RTL_LANGS = ['ar','ur'];
+
+let currentLang = 'ar';
+
+function setLang(lang) {
+  currentLang = lang;
+  const rtl = RTL_LANGS.includes(lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+
+  // Update text nodes
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (T[lang] && T[lang][key]) el.textContent = T[lang][key];
+  });
+
+  // Update CCTV feature list
+  const feats = document.getElementById('cctvFeatures');
+  if(feats) {
+    feats.querySelectorAll('li').forEach((li,i) => {
+      const k = 'cctv_f'+(i+1);
+      if(T[lang][k]) li.innerHTML = `<span style="color:var(--accent);flex-shrink:0;margin-top:2px">▸</span>${T[lang][k]}`;
+    });
+  }
+
+  // Update placeholders
+  const pls = {cf_name:'',cf_phone:'',cf_service:'',cf_msg:''};
+  Object.keys(pls).forEach(k => {
+    const el = document.getElementById(k);
+    if(el) {
+      const t = T[lang][k];
+      if(t) el.placeholder = t.replace('// ','');
+    }
+  });
+
+  // Update lang button
+  const flags = {ar:'🇸🇦 AR',en:'🇺🇸 EN',fr:'🇫🇷 FR',es:'🇪🇸 ES',de:'🇩🇪 DE',tr:'🇹🇷 TR',ru:'🇷🇺 RU',zh:'🇨🇳 ZH',hi:'🇮🇳 HI',ur:'🇵🇰 UR'};
+  document.getElementById('langBtn').textContent = '🌐 ' + (flags[lang]||lang.toUpperCase()).split(' ')[1];
+
+  // Selected state
+  document.querySelectorAll('.lang-panel button').forEach(b => b.classList.remove('selected'));
+  const btns = document.querySelectorAll('.lang-panel button');
+  const langs = ['ar','en','fr','es','de','tr','ru','zh','hi','ur'];
+  btns.forEach((b,i) => { if(langs[i]===lang) b.classList.add('selected'); });
+
+  // Font adjustment for CJK/Hindi/Urdu
+  if(lang==='zh') document.body.style.fontFamily="'Noto Sans SC','Cairo',sans-serif";
+  else if(lang==='hi') document.body.style.fontFamily="'Noto Sans Devanagari','Cairo',sans-serif";
+  else document.body.style.fontFamily="'Cairo',sans-serif";
+
+  closeLangPanel();
+}
+
+/* ===== LANG PANEL TOGGLE ===== */
+document.getElementById('langBtn').addEventListener('click', function(e) {
+  e.stopPropagation();
+  document.getElementById('langPanel').classList.toggle('open');
+});
+function closeLangPanel(){ document.getElementById('langPanel').classList.remove('open'); }
+document.addEventListener('click', closeLangPanel);
+
+/* ===== THEME TOGGLE ===== */
+document.getElementById('themeToggle').addEventListener('click', function() {
+  const html = document.documentElement;
+  html.setAttribute('data-theme', html.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
+});
+
+/* ===== SCROLL PROGRESS ===== */
+window.addEventListener('scroll', () => {
+  const st = document.documentElement.scrollTop;
+  const dh = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('progress').style.width = (st/dh*100)+'%';
+}, {passive:true});
+
+/* ===== SCROLL REVEAL ===== */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('up'); observer.unobserve(e.target); }
+  });
+}, {threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ===== FORM SUBMIT ===== */
+function submitForm() {
+  const name    = document.getElementById('cf_name').value.trim();
+  const phone   = document.getElementById('cf_phone').value.trim();
+  const service = document.getElementById('cf_service').value.trim();
+  const msg     = document.getElementById('cf_msg').value.trim();
+  const t = T[currentLang];
+
+  if(!name || !phone){
+    alert(currentLang==='ar' ? 'يرجى إدخال الاسم ورقم الجوال على الأقل' : 'Please enter your name and phone number');
+    return;
+  }
+
+  /* ---- WhatsApp message ---- */
+  const waText = [
+    '🔔 *رسالة جديدة من الموقع*',
+    '━━━━━━━━━━━━━━━━━━',
+    '👤 *الاسم:* ' + name,
+    '📱 *الجوال:* ' + phone,
+    service ? '🔧 *الخدمة:* ' + service : '',
+    msg      ? '📝 *التفاصيل:* ' + msg      : '',
+    '━━━━━━━━━━━━━━━━━━',
+    '📅 ' + new Date().toLocaleString('ar-SA')
+  ].filter(Boolean).join('\n');
+
+  const waURL = 'https://wa.me/966592973183?text=' + encodeURIComponent(waText);
+
+  /* ---- Email subject & body ---- */
+  const emailSubject = 'طلب جديد من الموقع – ' + name;
+  const emailBody = [
+    'رسالة جديدة من موقع وهاج هزازي',
+    '',
+    'الاسم: ' + name,
+    'الجوال: ' + phone,
+    service ? 'الخدمة المطلوبة: ' + service : '',
+    msg      ? 'التفاصيل: ' + msg             : '',
+    '',
+    'التاريخ: ' + new Date().toLocaleString('ar-SA')
+  ].filter(Boolean).join('\n');
+
+  const mailURL = 'mailto:primenet.kas@gmail.com'
+    + '?subject=' + encodeURIComponent(emailSubject)
+    + '&body='    + encodeURIComponent(emailBody);
+
+  /* ---- Open WhatsApp then Email ---- */
+  window.open(waURL, '_blank');
+  setTimeout(() => { window.location.href = mailURL; }, 800);
+
+  /* ---- Show success ---- */
+  const ok = document.getElementById('formOk');
+  ok.textContent = t.cf_ok || '✓ تم الإرسال — سأتواصل معك قريباً!';
+  ok.style.display = 'block';
+
+  /* ---- Clear form ---- */
+  document.getElementById('cf_name').value    = '';
+  document.getElementById('cf_phone').value   = '';
+  document.getElementById('cf_service').value = '';
+  document.getElementById('cf_msg').value     = '';
+
+  setTimeout(() => ok.style.display = 'none', 7000);
+}
+
+/* ===== STAGGER REVEAL ===== */
+document.querySelectorAll('.access-card,.net-card,.pw-card').forEach((el,i)=>{
+  el.style.transitionDelay=(i*0.07)+'s';
+});
+</script>
+
+<script>
+/* ============================================================
+   WAHAJ HAZZAZI PORTFOLIO — FULL FEATURE SCRIPT v3
+   ============================================================ */
+
+/* ===== TRANSLATIONS (kept from original) ===== */
+
+/* ===== THEME — save to localStorage ===== */
+(function(){
+  const saved = localStorage.getItem('wh_theme');
+  if(saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+
+document.getElementById('themeToggle').addEventListener('click', function() {
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('wh_theme', next);
+});
+
+/* ===== WELCOME POPUP — show once per session ===== */
+function closeWelcome(){
+  const el = document.getElementById('welcome-overlay');
+  el.style.opacity='0';el.style.transition='opacity .4s';
+  setTimeout(()=>el.style.display='none',400);
+  sessionStorage.setItem('wh_welcomed','1');
+}
+window.addEventListener('DOMContentLoaded',()=>{
+  if(!sessionStorage.getItem('wh_welcomed')){
+    setTimeout(()=>{
+      document.getElementById('welcome-overlay').style.display='flex';
+    },800);
+  } else {
+    document.getElementById('welcome-overlay').style.display='none';
+  }
+});
+
+/* ===== ANIMATED COUNTERS ===== */
+function animateCounter(el){
+  const target = +el.dataset.target;
+  const suffix = el.dataset.suffix || '';
+  const duration = 1800;
+  const step = 16;
+  const steps = duration/step;
+  let current = 0;
+  const inc = target/steps;
+  const timer = setInterval(()=>{
+    current = Math.min(current+inc, target);
+    el.textContent = Math.round(current) + suffix;
+    if(current >= target) clearInterval(timer);
+  }, step);
+}
+const counterObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el = e.target;
+      if(el.dataset.target) animateCounter(el);
+      counterObs.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('.stat-n[data-target]').forEach(el=>counterObs.observe(el));
+
+/* ===== SCROLL REVEAL ===== */
+const revealObs = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('up'), i*60);
+      revealObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+/* ===== STAGGER ===== */
+document.querySelectorAll('.access-card,.net-card,.pw-card,.testi-card,.price-card,.gallery-item').forEach((el,i)=>{
+  el.style.transitionDelay=(i*0.06)+'s';
+});
+
+/* ===== SCROLL PROGRESS ===== */
+window.addEventListener('scroll', ()=>{
+  const st = document.documentElement.scrollTop;
+  const dh = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('progress').style.width = (st/dh*100)+'%';
+},{passive:true});
+
+/* ===== LIGHTBOX ===== */
+function openLightbox(icon, title, desc){
+  document.getElementById('lightbox-icon').textContent = icon;
+  document.getElementById('lightbox-title').textContent = title;
+  document.getElementById('lightbox-desc').textContent = desc;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+}
+
+/* ===== BOOKING ===== */
+function openBooking(){ document.getElementById('booking-modal').classList.add('open'); }
+function closeBooking(){ document.getElementById('booking-modal').classList.remove('open'); }
+
+(function buildCalendar(){
+  const dayNav = document.getElementById('dayNav');
+  const timeSlots = document.getElementById('timeSlots');
+  const days = ['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
+  const today = new Date();
+  days.forEach((d,i)=>{
+    const date = new Date(today); date.setDate(today.getDate()+i);
+    const btn = document.createElement('div');
+    btn.className = 'day-btn'+(i===0?' selected':'');
+    btn.innerHTML = `<div class="day-name">${d}</div><div class="day-num">${date.getDate()}</div>`;
+    btn.onclick = ()=>{ document.querySelectorAll('.day-btn').forEach(b=>b.classList.remove('selected')); btn.classList.add('selected'); };
+    dayNav.appendChild(btn);
+  });
+  const times = ['9:00','10:00','11:00','12:00','14:00','15:00','16:00','17:00','18:00'];
+  const taken = ['11:00','14:00'];
+  times.forEach(t=>{
+    const btn = document.createElement('div');
+    btn.className = 'slot-btn'+(taken.includes(t)?' taken':'');
+    btn.textContent = t;
+    if(!taken.includes(t)){
+      btn.onclick = ()=>{ document.querySelectorAll('.slot-btn:not(.taken)').forEach(b=>b.classList.remove('selected')); btn.classList.add('selected'); };
+    }
+    timeSlots.appendChild(btn);
+  });
+})();
+
+function submitBooking(){
+  const name = document.getElementById('bk_name').value.trim();
+  const phone = document.getElementById('bk_phone').value.trim();
+  const type = document.getElementById('bk_type').value;
+  const day = document.querySelector('.day-btn.selected')?.textContent || '';
+  const slot = document.querySelector('.slot-btn.selected')?.textContent || '';
+  if(!name||!phone){ alert('يرجى إدخال الاسم والجوال'); return; }
+  if(!slot){ alert('يرجى اختيار وقت'); return; }
+  const waText = `📅 *طلب حجز موعد*\n━━━━━━━━━━━━━━━\n👤 ${name}\n📱 ${phone}\n🔧 ${type}\n🗓 ${day} · ${slot}`;
+  window.open('https://wa.me/966592973183?text='+encodeURIComponent(waText),'_blank');
+  document.getElementById('bk_ok').style.display='block';
+  setTimeout(()=>closeBooking(),3000);
+}
+
+/* ===== CV DOWNLOAD ===== */
+function downloadCV(){
+  const cvContent = `WAHAJ HAZZAZI — Network & Security Engineer
+========================================
+📱 +966 592 973 183
+📧 primenet.kas@gmail.com
+📍 Saudi Arabia
+
+SPECIALIZATIONS:
+• CCTV — Analog & IP (Hikvision, Dahua, Uniview, AXIS)
+• Access Control — Smart Locks, Biometrics, Gates
+• Firewall — FortiGate, pfSense, Cisco ASA, Juniper SRX
+• Networking — Cisco, Huawei, UniFi, SD-WAN, PTP
+• Structured Cabling — Cat5e/6/Fiber, TIA-568
+• IP & Analog PBX — Asterisk, 3CX, FreePBX
+• Password Recovery — Cisco, Juniper, CCTV Systems
+• Servers — Windows Server, Linux, VMware, Hyper-V
+
+EXPERIENCE: 10+ Years
+PROJECTS: 300+
+`;
+  const blob = new Blob([cvContent],{type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Wahaj-Hazzazi-CV.txt';
+  a.click();
+}
+
+/* ===== AI CHATBOT ===== */
+let chatOpen = false;
+function toggleChat(){
+  chatOpen = !chatOpen;
+  const panel = document.getElementById('chat-panel');
+  panel.classList.toggle('open', chatOpen);
+  document.querySelector('.chat-badge').style.display = chatOpen?'none':'flex';
+  if(chatOpen) document.getElementById('chatInput').focus();
+}
+
+function addMsg(text, role){
+  const msgs = document.getElementById('chatMsgs');
+  const typing = document.getElementById('chatTyping');
+  const div = document.createElement('div');
+  div.className = 'chat-msg '+role;
+  div.textContent = text;
+  msgs.insertBefore(div, typing);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping(show){
+  const t = document.getElementById('chatTyping');
+  t.style.display = show?'flex':'none';
+  if(show) document.getElementById('chatMsgs').scrollTop = 9999;
+}
+
+async function sendChat(){
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+  input.value='';
+  addMsg(text,'user');
+  document.getElementById('chatQuick').style.display='none';
+  showTyping(true);
+
+  const systemPrompt = `أنت مساعد ذكي لموقع المهندس وهاج هزازي. 
+معلومات المهندس:
+- الاسم: وهاج هزازي
+- الهاتف: +966 592 973 183  
+- الإيميل: primenet.kas@gmail.com
+- التخصصات: CCTV كاميرات مراقبة، Access Control أنظمة تحكم دخول، Firewall أمن الشبكات، Networking شبكات، Cabling تمديدات، PBX مقسمات هاتف، Password Recovery استعادة كلمات المرور
+- الخبرة: أكثر من 10 سنوات
+- الموقع: المملكة العربية السعودية
+- الأسعار: تبدأ الباقة الأساسية من 500 ريال، الاحترافية من 2500 ريال، المؤسسات حسب الطلب
+أجب بإيجاز ووضوح بالعربية. إذا سأل عن خدمة معينة وضح التفاصيل. إذا أراد التواصل أعطه رقم الهاتف والإيميل.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:400,
+        system: systemPrompt,
+        messages:[{role:'user',content:text}]
+      })
+    });
+    const data = await res.json();
+    showTyping(false);
+    const reply = data.content?.[0]?.text || 'عذراً، حدث خطأ. يمكنك التواصل مباشرة على +966 592 973 183';
+    addMsg(reply,'bot');
+  } catch(e){
+    showTyping(false);
+    addMsg('للتواصل المباشر: 📱 +966 592 973 183 أو 📧 primenet.kas@gmail.com','bot');
+  }
+}
+
+function quickSend(text){
+  document.getElementById('chatInput').value = text;
+  sendChat();
+}
+
+/* ===== CONTACT FORM SUBMIT ===== */
+function submitForm() {
+  const name    = document.getElementById('cf_name').value.trim();
+  const phone   = document.getElementById('cf_phone').value.trim();
+  const service = document.getElementById('cf_service').value.trim();
+  const msg     = document.getElementById('cf_msg').value.trim();
+  const t = T[currentLang];
+  if(!name || !phone){
+    alert(currentLang==='ar' ? 'يرجى إدخال الاسم ورقم الجوال على الأقل' : 'Please enter name and phone');
+    return;
+  }
+  const waText = ['🔔 *رسالة جديدة من الموقع*','━━━━━━━━━━━━━━━━━━',
+    '👤 *الاسم:* '+name,'📱 *الجوال:* '+phone,
+    service?'🔧 *الخدمة:* '+service:'',msg?'📝 *التفاصيل:* '+msg:'',
+    '━━━━━━━━━━━━━━━━━━','📅 '+new Date().toLocaleString('ar-SA')
+  ].filter(Boolean).join('\n');
+  window.open('https://wa.me/966592973183?text='+encodeURIComponent(waText),'_blank');
+  setTimeout(()=>{ window.location.href='mailto:primenet.kas@gmail.com?subject='+encodeURIComponent('طلب جديد – '+name)+'&body='+encodeURIComponent('الاسم: '+name+'\nالجوال: '+phone+(service?'\nالخدمة: '+service:'')+(msg?'\nالتفاصيل: '+msg:'')); },800);
+  const ok = document.getElementById('formOk');
+  ok.textContent = t.cf_ok||'✓ تم الإرسال!';
+  ok.style.display='block';
+  ['cf_name','cf_phone','cf_service','cf_msg'].forEach(id=>document.getElementById(id).value='');
+  setTimeout(()=>ok.style.display='none',7000);
+}
+
+/* ===== LANG PANEL ===== */
+document.getElementById('langBtn').addEventListener('click',function(e){
+  e.stopPropagation();
+  document.getElementById('langPanel').classList.toggle('open');
+});
+document.addEventListener('click',()=>document.getElementById('langPanel').classList.remove('open'));
+
+/* ===== CLOSE MODALS ON BACKDROP CLICK ===== */
+document.getElementById('booking-modal').addEventListener('click',function(e){if(e.target===this)closeBooking();});
+document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this||e.target===document.getElementById('lightbox-close'))closeLightbox();});
+document.getElementById('welcome-overlay').addEventListener('click',function(e){if(e.target===this)closeWelcome();});
+
+/* ===== STAGGER ===== */
+document.querySelectorAll('.access-card,.net-card,.pw-card,.gallery-item,.cert-card').forEach((el,i)=>{
+  el.style.transitionDelay=(i*0.06)+'s';
+});
+
+</script>
+
+<script>
+/* ============================================================
+   NEW FEATURES SCRIPT v3 — Loader · Cursor · Particles
+   Search · Certifications · Calculator
+   ============================================================ */
+
+/* ─── LOADING SCREEN ─── */
+(function(){
+  const statuses=['تهيئة الواجهة...','تحميل الخدمات...','جاري التشفير...','شبكة متصلة...','جاهز!'];
+  const bar=document.getElementById('loaderBar');
+  const pct=document.getElementById('loaderPct');
+  const stat=document.getElementById('loaderStatus');
+  const loader=document.getElementById('loader');
+  let p=0;
+  const iv=setInterval(()=>{
+    p+=Math.random()*14+4;
+    if(p>100)p=100;
+    bar.style.width=p+'%';
+    bar.style.setProperty('--pct',p+'%');
+    pct.textContent=Math.round(p)+'%';
+    const si=Math.min(Math.floor(p/22),statuses.length-1);
+    stat.textContent=statuses[si];
+    if(p>=100){
+      clearInterval(iv);
+      setTimeout(()=>{ loader.classList.add('hide'); },400);
+    }
+  },60);
+})();
+
+/* ─── CUSTOM CURSOR ─── */
+(function(){
+  const dot=document.getElementById('cur-dot');
+  const ring=document.getElementById('cur-ring');
+  const trail=document.getElementById('cur-trail');
+  if(!dot)return;
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX; my=e.clientY;
+    dot.style.left=mx+'px'; dot.style.top=my+'px';
+    setTimeout(()=>{ trail.style.left=mx+'px'; trail.style.top=my+'px'; },80);
+  },{passive:true});
+  function animRing(){
+    rx+=(mx-rx)*.15; ry+=(my-ry)*.15;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+  document.querySelectorAll('a,button,[onclick],.service-card,.gallery-item,.cert-card,.calc-check,.slot-btn,.day-btn').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{
+      dot.style.width='16px'; dot.style.height='16px';
+      ring.style.width='56px'; ring.style.height='56px';
+      ring.style.borderColor='var(--accent2)';
+    });
+    el.addEventListener('mouseleave',()=>{
+      dot.style.width='10px'; dot.style.height='10px';
+      ring.style.width='38px'; ring.style.height='38px';
+      ring.style.borderColor='rgba(0,200,255,.5)';
+    });
+  });
+})();
+
+/* ─── PARTICLES ─── */
+(function(){
+  const canvas=document.getElementById('particles-canvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  let W,H,particles=[];
+  function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+  resize();
+  window.addEventListener('resize',resize,{passive:true});
+  const N=80;
+  for(let i=0;i<N;i++){
+    particles.push({
+      x:Math.random()*W, y:Math.random()*H,
+      r:Math.random()*1.5+.3,
+      vx:(Math.random()-.5)*.3, vy:(Math.random()-.5)*.3,
+      alpha:Math.random()*.5+.1
+    });
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+    const color=isDark?'0,200,255':'0,119,187';
+    particles.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0)p.x=W; if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${color},${p.alpha})`;
+      ctx.fill();
+    });
+    // draw connecting lines
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x;
+        const dy=particles[i].y-particles[j].y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<120){
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.strokeStyle=`rgba(${color},${.15*(1-dist/120)})`;
+          ctx.lineWidth=.5;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ─── SEARCH ─── */
+const SERVICES_DB=[
+  {icon:'📷',title:'كاميرات المراقبة CCTV',desc:'Analog · IP · DVR/NVR · PTZ · 4K',id:'cctv'},
+  {icon:'🔐',title:'Access Control — التحكم في الدخول',desc:'Smart Locks · Biometric · Turnstile',id:'access'},
+  {icon:'🔥',title:'Firewall — أمن الشبكات',desc:'FortiGate · pfSense · Cisco ASA · VPN',id:'fw'},
+  {icon:'🌐',title:'Networking — الشبكات',desc:'Cisco · Huawei · VLAN · OSPF · BGP',id:'net'},
+  {icon:'🔌',title:'Structured Cabling — التمديدات',desc:'Cat5e · Cat6 · Fiber · TIA-568',id:'cable'},
+  {icon:'☎️',title:'IP & Analog PBX — مقسمات الهاتف',desc:'Asterisk · 3CX · FreePBX · SIP Trunk',id:'pbx'},
+  {icon:'🔓',title:'Password Recovery — استعادة كلمات المرور',desc:'Cisco · Juniper · Hikvision · Dahua',id:'pw'},
+  {icon:'📡',title:'UniFi & PTP Links',desc:'Ubiquiti · airMax · Point-to-Point',id:'net'},
+  {icon:'🖥️',title:'Servers — الخوادم',desc:'Windows Server · Linux · VMware · AD',id:'net'},
+  {icon:'🏆',title:'الشهادات والاعتمادات',desc:'CCNA · NSE4 · UBWA · HCSA · Network+',id:'certifications'},
+  {icon:'🧮',title:'حاسبة تكلفة المشروع',desc:'احسب تقدير مشروعك مجاناً',id:'calculator'},
+];
+
+function openSearch(){
+  document.getElementById('search-wrap').classList.add('open');
+  setTimeout(()=>document.getElementById('search-input').focus(),100);
+}
+function closeSearch(){
+  document.getElementById('search-wrap').classList.remove('open');
+  document.getElementById('search-input').value='';
+  document.getElementById('searchResults').innerHTML='';
+}
+document.getElementById('search-input').addEventListener('input',function(){
+  const q=this.value.trim().toLowerCase();
+  const res=document.getElementById('searchResults');
+  if(!q){res.innerHTML='';return;}
+  const hits=SERVICES_DB.filter(s=>
+    s.title.toLowerCase().includes(q)||
+    s.desc.toLowerCase().includes(q)||
+    s.id.includes(q)
+  );
+  if(!hits.length){
+    res.innerHTML=`<div class="search-empty">لا نتائج لـ "${q}"<br><span style="font-size:10px">جرّب: كاميرا، شبكة، cisco، pbx</span></div>`;
+    return;
+  }
+  res.innerHTML=hits.map(h=>`
+    <div class="search-hit" onclick="closeSearch();document.getElementById('${h.id}').scrollIntoView({behavior:'smooth'})">
+      <div class="search-hit-icon">${h.icon}</div>
+      <div>
+        <div class="search-hit-title">${h.title}</div>
+        <div class="search-hit-desc">${h.desc}</div>
+      </div>
+    </div>
+  `).join('');
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeSearch();
+  if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();openSearch();}
+});
+document.getElementById('search-wrap').addEventListener('click',function(e){if(e.target===this)closeSearch();});
+
+/* ─── SERVICE REQUEST ─── */
+const selectedSvcs = new Map(); // id → {name, icon}
+
+function toggleSvc(el) {
+  const id   = el.dataset.id;
+  const name = el.dataset.name;
+  const icon = el.dataset.icon;
+  if (selectedSvcs.has(id)) {
+    selectedSvcs.delete(id);
+    el.classList.remove('on');
+  } else {
+    selectedSvcs.set(id, { name, icon });
+    el.classList.add('on');
+  }
+  renderReqPanel();
+}
+
+function renderReqPanel() {
+  const list = document.getElementById('reqList');
+  const count = document.getElementById('reqCount');
+  const btn = document.getElementById('reqSendBtn');
+  const n = selectedSvcs.size;
+  count.textContent = n;
+  btn.disabled = n === 0;
+  if (n === 0) {
+    list.innerHTML = '<div class="req-empty">اختر خدمة واحدة أو أكثر ←</div>';
+    return;
+  }
+  list.innerHTML = [...selectedSvcs.values()].map(s =>
+    `<div class="req-sel-item">
+      <span class="req-sel-icon">${s.icon}</span>
+      <span>${s.name}</span>
+    </div>`
+  ).join('');
+}
+
+function sendReqToWA() {
+  const name  = document.getElementById('req_name').value.trim();
+  const phone = document.getElementById('req_phone').value.trim();
+  const notes = document.getElementById('req_notes').value.trim();
+  if (!name || !phone) {
+    alert('يرجى إدخال الاسم ورقم الجوال');
+    return;
+  }
+  if (selectedSvcs.size === 0) {
+    alert('يرجى اختيار خدمة واحدة على الأقل');
+    return;
+  }
+  const svcLines = [...selectedSvcs.values()]
+    .map(s => `   ${s.icon} ${s.name}`)
+    .join('\n');
+  const msg = [
+    '📋 *طلب خدمة جديد — موقع وهاج هزازي*',
+    '━━━━━━━━━━━━━━━━━━━━',
+    `👤 *الاسم:* ${name}`,
+    `📱 *الجوال:* ${phone}`,
+    '',
+    `🔧 *الخدمات المطلوبة (${selectedSvcs.size}):*`,
+    svcLines,
+    notes ? `\n📝 *ملاحظات:* ${notes}` : '',
+    '━━━━━━━━━━━━━━━━━━━━',
+    `📅 ${new Date().toLocaleString('ar-SA')}`
+  ].filter(l => l !== null && l !== undefined).join('\n');
+
+  window.open('https://wa.me/966592973183?text=' + encodeURIComponent(msg), '_blank');
+
+  // show success
+  const btn = document.getElementById('reqSendBtn');
+  btn.textContent = '✓ تم الإرسال بنجاح!';
+  btn.style.background = 'var(--accent3)';
+  btn.style.color = '#000';
+  setTimeout(() => {
+    btn.textContent = '📲  أرسل طلبي على واتساب';
+    btn.style.background = '';
+    btn.style.color = '';
+  }, 4000);
+}
+
+</script>
+</body>
+</html>
